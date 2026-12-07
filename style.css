@@ -64,3 +64,9 @@
 .feedback-country{display:block;font-size:20px;font-weight:800;margin-top:5px}
 .feedback-content p{font-size:16px;line-height:1.45;margin:7px 0 0}
 @media(max-width:500px){.feedback--right,.feedback--wrong{padding:14px;gap:10px}.feedback-icon{width:40px;height:40px;font-size:25px}.feedback .feedback-title{font-size:21px}.feedback-country{font-size:18px}}
+
+.game[hidden],.game-header[hidden],.hint[hidden],.end-screen[hidden],.top-button[hidden]{display:none}
+.end-screen{min-height:calc(100vh - 120px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px}
+.end-screen h1{font-size:clamp(38px,6vw,72px);margin:10px 0 25px}
+.end-icon{font-size:clamp(72px,12vw,130px);line-height:1}
+.end-screen .next{max-width:320px;font-size:18px;padding:17px}
