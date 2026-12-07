@@ -10,7 +10,7 @@ TerraBlocs est un jeu de géographie en français, inspiré de TerraGuessr et de
 2. Choisis son nom parmi les quatre réponses proposées.
 3. Découvre son drapeau et une information sur le pays, puis passe au suivant.
 
-Une partie comporte **15 pays différents**, choisis parmi les 62 disponibles. Chaque bonne réponse rapporte une étoile. Tu peux demander un indice, faire tourner le globe, zoomer et recentrer le pays s'il disparaît. Un mode plein écran est disponible sur les navigateurs compatibles.
+Une partie comporte **15 pays différents**, choisis parmi les 62 disponibles. Tu peux demander un indice, faire tourner le globe, zoomer et recentrer le pays s'il disparaît. Un mode plein écran est disponible sur les navigateurs compatibles.
 
 ## Lancer le jeu sur son ordinateur
 
