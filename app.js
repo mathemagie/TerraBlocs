@@ -118,10 +118,11 @@ function show(){
 function answer(option,button){
  if(answered)return;answered=true;const c=rounds[index],right=option===c;if(right)score++;$('score').textContent=score;
  [...$('choices').children].forEach(b=>{b.disabled=true;if(b.textContent.trim().endsWith(c.name))b.classList.add('correct')});if(!right)button.classList.add('wrong');
- $('feedback').innerHTML=(right?'<strong>Bravo, c’est '+c.flag+' '+c.name+' ! 🎉</strong> ':'<strong>Bien essayé ! C’était '+c.flag+' '+c.name+'.</strong> ')+c.fact;
+ $('feedback').className='feedback '+(right?'feedback--right':'feedback--wrong');
+ $('feedback').innerHTML='<span class="feedback-icon" aria-hidden="true">'+(right?'✓':'!')+'</span><div class="feedback-content"><strong class="feedback-title">'+(right?'Bravo, bonne réponse !':'Bien essayé !')+'</strong><span class="feedback-country">'+c.flag+' '+c.name+'</span><p>'+c.fact+'</p></div>';
  $('feedback').hidden=false;$('next').hidden=false;$('next').innerHTML=(index===rounds.length-1?'VOIR LE RÉSULTAT':'SUIVANT')+' <span>→</span>';
 }
-$('next').onclick=()=>{if(finished){start();return}if(index<rounds.length-1){index++;show();return}finished=true;$('choices').innerHTML='';$('feedback').innerHTML='<strong>Expédition terminée ! 🌟</strong> Tu as trouvé '+score+' pays sur '+rounds.length+'.';$('next').innerHTML='REJOUER <span>→</span>'};
+$('next').onclick=()=>{if(finished){start();return}if(index<rounds.length-1){index++;show();return}finished=true;$('choices').innerHTML='';$('feedback').className='feedback';$('feedback').innerHTML='<strong>Expédition terminée ! 🌟</strong> Tu as trouvé '+score+' pays sur '+rounds.length+'.';$('next').innerHTML='REJOUER <span>→</span>'};
 $('restart').onclick=()=>{if((index>0||answered)&&!finished&&!confirm('Recommencer la partie ? Ta progression sera perdue.'))return;start()};
 $('hintButton').onclick=()=>{const hidden=$('hintText').hidden;$('hintText').hidden=!hidden;$('hintButton').innerHTML='💡 &nbsp; Indice <span>'+(hidden?'−':'＋')+'</span>'};
 $('recenter').onclick=()=>{const c=rounds[index];lon=c.lon;lat=c.lat;zoom=initialZoom(c);renderGlobe()};
