@@ -1,0 +1,128 @@
+const countries=[
+ {name:'France',map:'France',flag:'🇫🇷',lat:46.5,lon:2.5,hint:'Ce pays européen a pour capitale Paris.',fact:'La France se trouve en Europe de l’Ouest.'},
+ {name:'Japon',map:'Japan',flag:'🇯🇵',lat:37,lon:138,hint:'Ce pays d’Asie est un archipel. Sa capitale est Tokyo.',fact:'Le Japon est composé de milliers d’îles.'},
+ {name:'Égypte',map:'Egypt',flag:'🇪🇬',lat:27,lon:30,hint:'Le Nil traverse ce pays africain célèbre pour ses pyramides.',fact:'La capitale de l’Égypte est Le Caire.'},
+ {name:'Brésil',map:'Brazil',flag:'🇧🇷',lat:-11,lon:-53,hint:'Dans ce pays d’Amérique du Sud, on parle portugais.',fact:'Le Brésil est le plus grand pays d’Amérique du Sud.'},
+ {name:'Canada',map:'Canada',flag:'🇨🇦',lat:57,lon:-105,hint:'Une feuille d’érable rouge figure sur son drapeau.',fact:'Le Canada est situé en Amérique du Nord.'},
+ {name:'Australie',map:'Australia',flag:'🇦🇺',lat:-25,lon:134,hint:'Ce pays d’Océanie est connu pour ses kangourous.',fact:'La capitale de l’Australie est Canberra.'},
+ {name:'Italie',map:'Italy',flag:'🇮🇹',lat:42.5,lon:12.5,hint:'Ce pays européen a une forme de botte.',fact:'La capitale de l’Italie est Rome.'},
+ {name:'Inde',map:'India',flag:'🇮🇳',lat:22,lon:79,hint:'Ce pays d’Asie abrite le Taj Mahal.',fact:'La capitale de l’Inde est New Delhi.'},
+ {name:'Islande',map:'Iceland',flag:'🇮🇸',lat:65,lon:-19,hint:'Cette île du nord de l’Europe est connue pour ses volcans et ses geysers.',fact:'La capitale de l’Islande est Reykjavik.'},
+ {name:'Kenya',map:'Kenya',flag:'🇰🇪',lat:0.5,lon:38,hint:'Ce pays d’Afrique de l’Est est connu pour ses savanes.',fact:'La capitale du Kenya est Nairobi.'},
+ {name:'Mexique',map:'Mexico',flag:'🇲🇽',lat:23,lon:-102,hint:'Ce pays d’Amérique du Nord est connu pour ses tacos.',fact:'La capitale du Mexique s’appelle Mexico.'},
+ {name:'Chine',map:'China',flag:'🇨🇳',lat:35,lon:104,hint:'Ce grand pays d’Asie possède une très longue muraille.',fact:'La capitale de la Chine est Pékin.'},
+ {name:'Espagne',map:'Spain',flag:'🇪🇸',lat:40,lon:-4,hint:'Ce pays européen se trouve au sud de la France.',fact:'La capitale de l’Espagne est Madrid.'},
+ {name:'Portugal',map:'Portugal',flag:'🇵🇹',lat:39.5,lon:-8,hint:'Ce pays européen est voisin de l’Espagne et longe l’océan Atlantique.',fact:'La capitale du Portugal est Lisbonne.'},
+ {name:'Allemagne',map:'Germany',flag:'🇩🇪',lat:51,lon:10,hint:'Ce pays européen est voisin de la France et sa capitale est Berlin.',fact:'L’Allemagne se trouve en Europe centrale.'},
+ {name:'Royaume-Uni',map:'United Kingdom',flag:'🇬🇧',lat:54,lon:-3,hint:'Ce pays insulaire comprend notamment l’Angleterre et l’Écosse.',fact:'La capitale du Royaume-Uni est Londres.'},
+ {name:'Irlande',map:'Ireland',flag:'🇮🇪',lat:53,lon:-8,hint:'Cette île européenne est célèbre pour ses paysages très verts.',fact:'La capitale de l’Irlande est Dublin.'},
+ {name:'Belgique',map:'Belgium',flag:'🇧🇪',lat:50.8,lon:4.5,hint:'Ce petit pays européen est voisin du nord de la France.',fact:'La capitale de la Belgique est Bruxelles.'},
+ {name:'Pays-Bas',map:'Netherlands',flag:'🇳🇱',lat:52,lon:5.5,hint:'Ce pays européen est connu pour ses moulins et ses tulipes.',fact:'La capitale des Pays-Bas est Amsterdam.'},
+ {name:'Suisse',map:'Switzerland',flag:'🇨🇭',lat:47,lon:8,hint:'Ce pays d’Europe est traversé par les Alpes.',fact:'La ville fédérale de la Suisse est Berne.'},
+ {name:'Autriche',map:'Austria',flag:'🇦🇹',lat:47.5,lon:14,hint:'Ce pays européen des Alpes a pour capitale Vienne.',fact:'L’Autriche ne possède pas de côte maritime.'},
+ {name:'Grèce',map:'Greece',flag:'🇬🇷',lat:39,lon:22,hint:'Ce pays méditerranéen est connu pour ses nombreuses îles et ses temples antiques.',fact:'La capitale de la Grèce est Athènes.'},
+ {name:'Norvège',map:'Norway',flag:'🇳🇴',lat:64,lon:12,hint:'Ce pays du nord de l’Europe est célèbre pour ses fjords.',fact:'La capitale de la Norvège est Oslo.'},
+ {name:'Suède',map:'Sweden',flag:'🇸🇪',lat:63,lon:16,hint:'Ce pays du nord de l’Europe est voisin de la Norvège.',fact:'La capitale de la Suède est Stockholm.'},
+ {name:'Finlande',map:'Finland',flag:'🇫🇮',lat:64,lon:26,hint:'Ce pays du nord de l’Europe est connu pour ses nombreux lacs.',fact:'La capitale de la Finlande est Helsinki.'},
+ {name:'Danemark',map:'Denmark',flag:'🇩🇰',lat:56,lon:10,hint:'Ce pays du nord de l’Europe est le pays d’origine des briques LEGO.',fact:'La capitale du Danemark est Copenhague.'},
+ {name:'Pologne',map:'Poland',flag:'🇵🇱',lat:52,lon:19,hint:'Ce pays européen se trouve à l’est de l’Allemagne.',fact:'La capitale de la Pologne est Varsovie.'},
+ {name:'Ukraine',map:'Ukraine',flag:'🇺🇦',lat:49,lon:32,hint:'Ce grand pays d’Europe a un drapeau bleu et jaune.',fact:'La capitale de l’Ukraine est Kyiv.'},
+ {name:'Roumanie',map:'Romania',flag:'🇷🇴',lat:46,lon:25,hint:'Ce pays d’Europe abrite une partie des montagnes des Carpates.',fact:'La capitale de la Roumanie est Bucarest.'},
+ {name:'Turquie',map:'Turkey',flag:'🇹🇷',lat:39,lon:35,hint:'Ce pays se trouve à la fois en Europe et en Asie.',fact:'La capitale de la Turquie est Ankara.'},
+ {name:'Russie',map:'Russia',flag:'🇷🇺',lat:60,lon:90,hint:'Ce très vaste pays s’étend sur l’Europe et l’Asie.',fact:'La capitale de la Russie est Moscou.'},
+ {name:'Maroc',map:'Morocco',flag:'🇲🇦',lat:32,lon:-6,hint:'Ce pays du nord-ouest de l’Afrique se trouve en face de l’Espagne.',fact:'La capitale du Maroc est Rabat.'},
+ {name:'Algérie',map:'Algeria',flag:'🇩🇿',lat:28,lon:3,hint:'Ce grand pays d’Afrique du Nord comprend une partie du Sahara.',fact:'La capitale de l’Algérie est Alger.'},
+ {name:'Tunisie',map:'Tunisia',flag:'🇹🇳',lat:34,lon:9.5,hint:'Ce pays d’Afrique du Nord se trouve au bord de la mer Méditerranée.',fact:'La capitale de la Tunisie est Tunis.'},
+ {name:'Sénégal',map:'Senegal',flag:'🇸🇳',lat:14.5,lon:-14.5,hint:'Ce pays se trouve sur la côte ouest de l’Afrique.',fact:'La capitale du Sénégal est Dakar.'},
+ {name:'Côte d’Ivoire',map:'Ivory Coast',flag:'🇨🇮',lat:7.5,lon:-5.5,hint:'Ce pays d’Afrique de l’Ouest est connu pour sa production de cacao.',fact:'La capitale de la Côte d’Ivoire est Yamoussoukro.'},
+ {name:'Ghana',map:'Ghana',flag:'🇬🇭',lat:8,lon:-2,hint:'Ce pays d’Afrique de l’Ouest est voisin de la Côte d’Ivoire.',fact:'La capitale du Ghana est Accra.'},
+ {name:'Nigeria',map:'Nigeria',flag:'🇳🇬',lat:9.5,lon:8,hint:'Ce pays très peuplé se trouve en Afrique de l’Ouest.',fact:'La capitale du Nigeria est Abuja.'},
+ {name:'Cameroun',map:'Cameroon',flag:'🇨🇲',lat:6,lon:12,hint:'Ce pays africain possède une côte sur le golfe de Guinée.',fact:'La capitale du Cameroun est Yaoundé.'},
+ {name:'Éthiopie',map:'Ethiopia',flag:'🇪🇹',lat:9,lon:40,hint:'Ce pays d’Afrique de l’Est est connu comme l’un des berceaux du café.',fact:'La capitale de l’Éthiopie est Addis-Abeba.'},
+ {name:'Tanzanie',map:'United Republic of Tanzania',flag:'🇹🇿',lat:-6,lon:35,hint:'Dans ce pays d’Afrique de l’Est se trouve le mont Kilimandjaro.',fact:'La capitale de la Tanzanie est Dodoma.'},
+ {name:'Afrique du Sud',map:'South Africa',flag:'🇿🇦',lat:-30,lon:25,hint:'Ce pays se trouve à la pointe sud de l’Afrique.',fact:'L’Afrique du Sud possède trois capitales : Pretoria, Le Cap et Bloemfontein.'},
+ {name:'Madagascar',map:'Madagascar',flag:'🇲🇬',lat:-19,lon:47,hint:'Cette grande île africaine est connue pour ses lémuriens.',fact:'La capitale de Madagascar est Antananarivo.'},
+ {name:'États-Unis',map:'United States of America',flag:'🇺🇸',lat:39,lon:-99,hint:'Ce grand pays d’Amérique du Nord se trouve au sud du Canada.',fact:'La capitale des États-Unis est Washington, D.C.'},
+ {name:'Cuba',map:'Cuba',flag:'🇨🇺',lat:22,lon:-79,hint:'Cette île des Caraïbes se trouve au sud des États-Unis.',fact:'La capitale de Cuba est La Havane.'},
+ {name:'Colombie',map:'Colombia',flag:'🇨🇴',lat:4,lon:-73,hint:'Ce pays se trouve au nord-ouest de l’Amérique du Sud.',fact:'La capitale de la Colombie est Bogota.'},
+ {name:'Pérou',map:'Peru',flag:'🇵🇪',lat:-10,lon:-75,hint:'Ce pays d’Amérique du Sud abrite le Machu Picchu.',fact:'La capitale du Pérou est Lima.'},
+ {name:'Chili',map:'Chile',flag:'🇨🇱',lat:-34,lon:-71,hint:'Ce pays long et étroit longe l’océan Pacifique en Amérique du Sud.',fact:'La capitale du Chili est Santiago.'},
+ {name:'Argentine',map:'Argentina',flag:'🇦🇷',lat:-36,lon:-64,hint:'Ce pays d’Amérique du Sud est connu pour le tango.',fact:'La capitale de l’Argentine est Buenos Aires.'},
+ {name:'Bolivie',map:'Bolivia',flag:'🇧🇴',lat:-17,lon:-64,hint:'Ce pays d’Amérique du Sud abrite le grand désert de sel d’Uyuni.',fact:'La capitale constitutionnelle de la Bolivie est Sucre.'},
+ {name:'Venezuela',map:'Venezuela',flag:'🇻🇪',lat:7,lon:-66,hint:'Ce pays au nord de l’Amérique du Sud abrite le Salto Ángel, une immense cascade.',fact:'La capitale du Venezuela est Caracas.'},
+ {name:'Corée du Sud',map:'South Korea',flag:'🇰🇷',lat:36,lon:128,hint:'Ce pays d’Asie de l’Est occupe le sud d’une péninsule.',fact:'La capitale de la Corée du Sud est Séoul.'},
+ {name:'Mongolie',map:'Mongolia',flag:'🇲🇳',lat:47,lon:104,hint:'Ce pays d’Asie est situé entre la Russie et la Chine.',fact:'La capitale de la Mongolie est Oulan-Bator.'},
+ {name:'Népal',map:'Nepal',flag:'🇳🇵',lat:28.2,lon:84,hint:'Ce pays d’Asie abrite une partie de l’Himalaya et le mont Everest.',fact:'La capitale du Népal est Katmandou.'},
+ {name:'Pakistan',map:'Pakistan',flag:'🇵🇰',lat:30,lon:70,hint:'Ce pays d’Asie se trouve à l’ouest de l’Inde.',fact:'La capitale du Pakistan est Islamabad.'},
+ {name:'Thaïlande',map:'Thailand',flag:'🇹🇭',lat:15.5,lon:101,hint:'Ce pays d’Asie du Sud-Est a pour capitale Bangkok.',fact:'La Thaïlande se trouve en Asie du Sud-Est.'},
+ {name:'Vietnam',map:'Vietnam',flag:'🇻🇳',lat:16,lon:106,hint:'Ce pays allongé se trouve sur la côte est de l’Asie du Sud-Est.',fact:'La capitale du Vietnam est Hanoï.'},
+ {name:'Indonésie',map:'Indonesia',flag:'🇮🇩',lat:-2,lon:118,hint:'Ce grand pays d’Asie du Sud-Est est composé de milliers d’îles.',fact:'L’Indonésie est située entre les océans Indien et Pacifique.'},
+ {name:'Philippines',map:'Philippines',flag:'🇵🇭',lat:12,lon:122,hint:'Ce pays d’Asie du Sud-Est est un archipel de milliers d’îles.',fact:'La capitale des Philippines est Manille.'},
+ {name:'Arabie saoudite',map:'Saudi Arabia',flag:'🇸🇦',lat:24,lon:45,hint:'Ce pays occupe une grande partie de la péninsule Arabique.',fact:'La capitale de l’Arabie saoudite est Riyad.'},
+ {name:'Iran',map:'Iran',flag:'🇮🇷',lat:32,lon:54,hint:'Ce grand pays d’Asie de l’Ouest a pour capitale Téhéran.',fact:'L’Iran possède des côtes sur la mer Caspienne et le golfe Persique.'},
+ {name:'Nouvelle-Zélande',map:'New Zealand',flag:'🇳🇿',lat:-41,lon:173,hint:'Ce pays d’Océanie se trouve au sud-est de l’Australie.',fact:'La capitale de la Nouvelle-Zélande est Wellington.'}
+];
+const $=id=>document.getElementById(id);
+function shuffle(array){const a=[...array];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let rounds=[],index=0,score=0,answered=false,finished=false,lon=0,lat=0,zoom=1,texture;
+const smallCountries=new Set(['Belgium','Netherlands','Switzerland','Austria','Denmark','Portugal','Ireland','Iceland','Greece','Nepal','South Korea','Senegal','Tunisia','Ghana','Ivory Coast','Cuba','United Kingdom']);
+const atlas=document.createElement('canvas');atlas.width=1440;atlas.height=720;const ac=atlas.getContext('2d',{willReadFrequently:true});
+function buildTexture(target){
+ ac.fillStyle='#387e90';ac.fillRect(0,0,1440,720);
+ for(const feature of worldData){
+  const highlighted=feature.name===target;
+  ac.fillStyle=highlighted?'#f4c65f':'#88b770';ac.strokeStyle=highlighted?'#ffe6a0':'#618f63';ac.lineWidth=highlighted?2.3:1;
+  const polygons=feature.geometry.type==='Polygon'?[feature.geometry.coordinates]:feature.geometry.coordinates;
+  for(const polygon of polygons){ac.beginPath();for(const ring of polygon){ring.forEach(([x,y],i)=>{const px=(x+180)*4,py=(90-y)*4;i?ac.lineTo(px,py):ac.moveTo(px,py)});ac.closePath()}ac.fill('evenodd');ac.stroke()}
+ }
+ texture=ac.getImageData(0,0,1440,720).data;
+}
+const canvas=$('globe'),ctx=canvas.getContext('2d');
+function renderGlobe(){
+ const size=360, image=ctx.createImageData(size,size),data=image.data,rad=155*zoom,clat=lat*Math.PI/180,clon=lon*Math.PI/180,cos=Math.cos(clat),sin=Math.sin(clat);
+ for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+  const nx=(x-180)/rad,ny=(180-y)/rad,d=nx*nx+ny*ny;if(d>1)continue;
+  const z=Math.sqrt(1-d),latitude=Math.asin(ny*cos+z*sin),longitude=clon+Math.atan2(nx,z*cos-ny*sin);
+  let u=Math.floor((((longitude/(2*Math.PI)+.5)%1+1)%1)*1440),v=Math.max(0,Math.min(719,Math.floor((.5-latitude/Math.PI)*720)));
+  const source=(v*1440+u)*4,dest=(y*size+x)*4,shade=.76+.24*z;
+  data[dest]=texture[source]*shade;data[dest+1]=texture[source+1]*shade;data[dest+2]=texture[source+2]*shade;data[dest+3]=255;
+ }
+ ctx.putImageData(image,0,0);
+ // A ring helps locate small countries without covering their shape.
+ const country=rounds[index];
+ if(country && smallCountries.has(country.map)){
+  const targetLat=country.lat*Math.PI/180,delta=country.lon*Math.PI/180-clon;
+  const visibility=sin*Math.sin(targetLat)+cos*Math.cos(targetLat)*Math.cos(delta);
+  if(visibility>0){
+   const px=180+rad*Math.cos(targetLat)*Math.sin(delta);
+   const py=180-rad*(cos*Math.sin(targetLat)-sin*Math.cos(targetLat)*Math.cos(delta));
+   ctx.strokeStyle='#fff3b0';ctx.lineWidth=2;ctx.beginPath();ctx.arc(px,py,12,0,Math.PI*2);ctx.stroke();
+  }
+ }
+}
+function start(){rounds=shuffle(countries).slice(0,5);index=0;score=0;finished=false;show()}
+function show(){
+ const c=rounds[index];answered=false;lon=c.lon;lat=c.lat;zoom=smallCountries.has(c.map)?1.7:1;
+ $('round').innerHTML=String(index+1).padStart(2,'0')+' <i>/ 05</i>';$('score').textContent=score;
+ $('progressText').textContent=(index+1)+' / 5';$('progress').innerHTML=Array.from({length:5},(_,i)=>'<span class="'+(i<index?'done':i===index?'current':'')+'"></span>').join('');
+ $('hintText').hidden=true;$('hintText').textContent=c.hint;$('hintButton').innerHTML='💡 &nbsp; Besoin d’un indice ? <span>＋</span>';
+ $('feedback').hidden=true;$('next').hidden=true;$('choices').innerHTML='';
+ const options=shuffle([c,...shuffle(countries.filter(x=>x!==c)).slice(0,3)]);
+ options.forEach(option=>{const b=document.createElement('button');b.className='choice';b.textContent=option.name;b.onclick=()=>answer(option,b);$('choices').append(b)});
+ buildTexture(c.map);renderGlobe();
+}
+function answer(option,button){
+ if(answered)return;answered=true;const c=rounds[index],right=option===c;if(right)score++;$('score').textContent=score;
+ [...$('choices').children].forEach(b=>{b.disabled=true;if(b.textContent.trim().endsWith(c.name))b.classList.add('correct')});if(!right)button.classList.add('wrong');
+ $('feedback').innerHTML=(right?'<strong>Bravo, c’est '+c.flag+' '+c.name+' ! 🎉</strong> ':'<strong>Bien essayé ! C’était '+c.flag+' '+c.name+'.</strong> ')+c.fact;
+ $('feedback').hidden=false;$('next').hidden=false;$('next').innerHTML=(index===4?'VOIR MON RÉSULTAT':'CONTINUER L’AVENTURE')+' <span>→</span>';
+}
+$('next').onclick=()=>{if(finished){start();return}if(index<4){index++;show();return}finished=true;$('choices').innerHTML='';$('feedback').innerHTML='<strong>Expédition terminée ! 🌟</strong> Tu as trouvé '+score+' pays sur 5. Continue à explorer le monde !';$('next').innerHTML='REPARTIR EN VOYAGE <span>→</span>';$('progress').innerHTML=Array(5).fill('<span class="done"></span>').join('')};
+$('restart').onclick=()=>{if((index>0||answered)&&!finished&&!confirm('Recommencer la partie ? Ta progression sera perdue.'))return;start()};
+$('hintButton').onclick=()=>{const hidden=$('hintText').hidden;$('hintText').hidden=!hidden;$('hintButton').innerHTML='💡 &nbsp; Besoin d’un indice ? <span>'+(hidden?'−':'＋')+'</span>'};
+$('zoomIn').onclick=()=>{zoom=Math.min(1.7,zoom+.2);renderGlobe()};$('zoomOut').onclick=()=>{zoom=Math.max(.7,zoom-.2);renderGlobe()};
+let drag=null;
+canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointermove',e=>{if(!drag)return;lon-=(e.clientX-drag.x)*.5/zoom;lat=Math.max(-85,Math.min(85,lat+(e.clientY-drag.y)*.5/zoom));drag={x:e.clientX,y:e.clientY};renderGlobe()});
+canvas.addEventListener('pointerup',()=>drag=null);canvas.addEventListener('pointercancel',()=>drag=null);
+start();
