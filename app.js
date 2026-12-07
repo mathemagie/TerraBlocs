@@ -1,6 +1,6 @@
 const countries=[
  {name:'France',map:'France',flag:'🇫🇷',lat:46.5,lon:2.5,hint:'Ce pays européen a pour capitale Paris.',fact:'La France se trouve en Europe de l’Ouest.'},
- {name:'Japon',map:'Japan',flag:'🇯🇵',lat:37,lon:138,hint:'Ce pays d’Asie est un archipel. Sa capitale est Tokyo.',fact:'Le Japon est composé de milliers d’îles.'},
+ {name:'Japon',map:'Japan',flag:'🇯🇵',lat:37,lon:138,hint:'Ce pays d’Asie est formé de nombreuses îles. Sa capitale est Tokyo.',fact:'Le Japon est composé de milliers d’îles.'},
  {name:'Égypte',map:'Egypt',flag:'🇪🇬',lat:27,lon:30,hint:'Le Nil traverse ce pays africain célèbre pour ses pyramides.',fact:'La capitale de l’Égypte est Le Caire.'},
  {name:'Brésil',map:'Brazil',flag:'🇧🇷',lat:-11,lon:-53,hint:'Dans ce pays d’Amérique du Sud, on parle portugais.',fact:'Le Brésil est le plus grand pays d’Amérique du Sud.'},
  {name:'Canada',map:'Canada',flag:'🇨🇦',lat:57,lon:-105,hint:'Une feuille d’érable rouge figure sur son drapeau.',fact:'Le Canada est situé en Amérique du Nord.'},
@@ -8,7 +8,7 @@ const countries=[
  {name:'Italie',map:'Italy',flag:'🇮🇹',lat:42.5,lon:12.5,hint:'Ce pays européen a une forme de botte.',fact:'La capitale de l’Italie est Rome.'},
  {name:'Inde',map:'India',flag:'🇮🇳',lat:22,lon:79,hint:'Ce pays d’Asie abrite le Taj Mahal.',fact:'La capitale de l’Inde est New Delhi.'},
  {name:'Islande',map:'Iceland',flag:'🇮🇸',lat:65,lon:-19,hint:'Cette île du nord de l’Europe est connue pour ses volcans et ses geysers.',fact:'La capitale de l’Islande est Reykjavik.'},
- {name:'Kenya',map:'Kenya',flag:'🇰🇪',lat:0.5,lon:38,hint:'Ce pays d’Afrique de l’Est est connu pour ses savanes.',fact:'La capitale du Kenya est Nairobi.'},
+ {name:'Kenya',map:'Kenya',flag:'🇰🇪',lat:0.5,lon:38,hint:'Ce pays d’Afrique de l’Est est connu pour ses grandes plaines où vivent des lions.',fact:'La capitale du Kenya est Nairobi.'},
  {name:'Mexique',map:'Mexico',flag:'🇲🇽',lat:23,lon:-102,hint:'Ce pays d’Amérique du Nord est connu pour ses tacos.',fact:'La capitale du Mexique s’appelle Mexico.'},
  {name:'Chine',map:'China',flag:'🇨🇳',lat:35,lon:104,hint:'Ce grand pays d’Asie possède une très longue muraille.',fact:'La capitale de la Chine est Pékin.'},
  {name:'Espagne',map:'Spain',flag:'🇪🇸',lat:40,lon:-4,hint:'Ce pays européen se trouve au sud de la France.',fact:'La capitale de l’Espagne est Madrid.'},
@@ -48,17 +48,17 @@ const countries=[
  {name:'Pérou',map:'Peru',flag:'🇵🇪',lat:-10,lon:-75,hint:'Ce pays d’Amérique du Sud abrite le Machu Picchu.',fact:'La capitale du Pérou est Lima.'},
  {name:'Chili',map:'Chile',flag:'🇨🇱',lat:-34,lon:-71,hint:'Ce pays long et étroit longe l’océan Pacifique en Amérique du Sud.',fact:'La capitale du Chili est Santiago.'},
  {name:'Argentine',map:'Argentina',flag:'🇦🇷',lat:-36,lon:-64,hint:'Ce pays d’Amérique du Sud est connu pour le tango.',fact:'La capitale de l’Argentine est Buenos Aires.'},
- {name:'Bolivie',map:'Bolivia',flag:'🇧🇴',lat:-17,lon:-64,hint:'Ce pays d’Amérique du Sud abrite le grand désert de sel d’Uyuni.',fact:'La capitale constitutionnelle de la Bolivie est Sucre.'},
+ {name:'Bolivie',map:'Bolivia',flag:'🇧🇴',lat:-17,lon:-64,hint:'Ce pays d’Amérique du Sud abrite le grand désert de sel d’Uyuni.',fact:'La capitale de la Bolivie est Sucre. Le gouvernement siège à La Paz.'},
  {name:'Venezuela',map:'Venezuela',flag:'🇻🇪',lat:7,lon:-66,hint:'Ce pays au nord de l’Amérique du Sud abrite le Salto Ángel, une immense cascade.',fact:'La capitale du Venezuela est Caracas.'},
- {name:'Corée du Sud',map:'South Korea',flag:'🇰🇷',lat:36,lon:128,hint:'Ce pays d’Asie de l’Est occupe le sud d’une péninsule.',fact:'La capitale de la Corée du Sud est Séoul.'},
+ {name:'Corée du Sud',map:'South Korea',flag:'🇰🇷',lat:36,lon:128,hint:'Ce pays d’Asie de l’Est est situé au sud de la Corée du Nord.',fact:'La capitale de la Corée du Sud est Séoul.'},
  {name:'Mongolie',map:'Mongolia',flag:'🇲🇳',lat:47,lon:104,hint:'Ce pays d’Asie est situé entre la Russie et la Chine.',fact:'La capitale de la Mongolie est Oulan-Bator.'},
  {name:'Népal',map:'Nepal',flag:'🇳🇵',lat:28.2,lon:84,hint:'Ce pays d’Asie abrite une partie de l’Himalaya et le mont Everest.',fact:'La capitale du Népal est Katmandou.'},
  {name:'Pakistan',map:'Pakistan',flag:'🇵🇰',lat:30,lon:70,hint:'Ce pays d’Asie se trouve à l’ouest de l’Inde.',fact:'La capitale du Pakistan est Islamabad.'},
  {name:'Thaïlande',map:'Thailand',flag:'🇹🇭',lat:15.5,lon:101,hint:'Ce pays d’Asie du Sud-Est a pour capitale Bangkok.',fact:'La Thaïlande se trouve en Asie du Sud-Est.'},
  {name:'Vietnam',map:'Vietnam',flag:'🇻🇳',lat:16,lon:106,hint:'Ce pays allongé se trouve sur la côte est de l’Asie du Sud-Est.',fact:'La capitale du Vietnam est Hanoï.'},
  {name:'Indonésie',map:'Indonesia',flag:'🇮🇩',lat:-2,lon:118,hint:'Ce grand pays d’Asie du Sud-Est est composé de milliers d’îles.',fact:'L’Indonésie est située entre les océans Indien et Pacifique.'},
- {name:'Philippines',map:'Philippines',flag:'🇵🇭',lat:12,lon:122,hint:'Ce pays d’Asie du Sud-Est est un archipel de milliers d’îles.',fact:'La capitale des Philippines est Manille.'},
- {name:'Arabie saoudite',map:'Saudi Arabia',flag:'🇸🇦',lat:24,lon:45,hint:'Ce pays occupe une grande partie de la péninsule Arabique.',fact:'La capitale de l’Arabie saoudite est Riyad.'},
+ {name:'Philippines',map:'Philippines',flag:'🇵🇭',lat:12,lon:122,hint:'Ce pays d’Asie du Sud-Est est formé de milliers d’îles.',fact:'La capitale des Philippines est Manille.'},
+ {name:'Arabie saoudite',map:'Saudi Arabia',flag:'🇸🇦',lat:24,lon:45,hint:'Ce pays d’Asie de l’Ouest possède de grands déserts et borde la mer Rouge.',fact:'La capitale de l’Arabie saoudite est Riyad.'},
  {name:'Iran',map:'Iran',flag:'🇮🇷',lat:32,lon:54,hint:'Ce grand pays d’Asie de l’Ouest a pour capitale Téhéran.',fact:'L’Iran possède des côtes sur la mer Caspienne et le golfe Persique.'},
  {name:'Nouvelle-Zélande',map:'New Zealand',flag:'🇳🇿',lat:-41,lon:173,hint:'Ce pays d’Océanie se trouve au sud-est de l’Australie.',fact:'La capitale de la Nouvelle-Zélande est Wellington.'}
 ];
@@ -104,7 +104,6 @@ function start(){rounds=shuffle(countries).slice(0,5);index=0;score=0;finished=f
 function show(){
  const c=rounds[index];answered=false;lon=c.lon;lat=c.lat;zoom=smallCountries.has(c.map)?1.7:1;
  $('round').innerHTML=String(index+1).padStart(2,'0')+' <i>/ 05</i>';$('score').textContent=score;
- $('progressText').textContent=(index+1)+' / 5';$('progress').innerHTML=Array.from({length:5},(_,i)=>'<span class="'+(i<index?'done':i===index?'current':'')+'"></span>').join('');
  $('hintText').hidden=true;$('hintText').textContent=c.hint;$('hintButton').innerHTML='💡 &nbsp; Besoin d’un indice ? <span>＋</span>';
  $('feedback').hidden=true;$('next').hidden=true;$('choices').innerHTML='';
  const options=shuffle([c,...shuffle(countries.filter(x=>x!==c)).slice(0,3)]);
@@ -117,20 +116,22 @@ function answer(option,button){
  $('feedback').innerHTML=(right?'<strong>Bravo, c’est '+c.flag+' '+c.name+' ! 🎉</strong> ':'<strong>Bien essayé ! C’était '+c.flag+' '+c.name+'.</strong> ')+c.fact;
  $('feedback').hidden=false;$('next').hidden=false;$('next').innerHTML=(index===4?'VOIR MON RÉSULTAT':'CONTINUER L’AVENTURE')+' <span>→</span>';
 }
-$('next').onclick=()=>{if(finished){start();return}if(index<4){index++;show();return}finished=true;$('choices').innerHTML='';$('feedback').innerHTML='<strong>Expédition terminée ! 🌟</strong> Tu as trouvé '+score+' pays sur 5. Continue à explorer le monde !';$('next').innerHTML='REPARTIR EN VOYAGE <span>→</span>';$('progress').innerHTML=Array(5).fill('<span class="done"></span>').join('')};
+$('next').onclick=()=>{if(finished){start();return}if(index<4){index++;show();return}finished=true;$('choices').innerHTML='';$('feedback').innerHTML='<strong>Expédition terminée ! 🌟</strong> Tu as trouvé '+score+' pays sur 5. Continue à explorer le monde !';$('next').innerHTML='REPARTIR EN VOYAGE <span>→</span>'};
 $('restart').onclick=()=>{if((index>0||answered)&&!finished&&!confirm('Recommencer la partie ? Ta progression sera perdue.'))return;start()};
 $('hintButton').onclick=()=>{const hidden=$('hintText').hidden;$('hintText').hidden=!hidden;$('hintButton').innerHTML='💡 &nbsp; Besoin d’un indice ? <span>'+(hidden?'−':'＋')+'</span>'};
+$('recenter').onclick=()=>{const c=rounds[index];lon=c.lon;lat=c.lat;zoom=smallCountries.has(c.map)?1.7:1;renderGlobe()};
 $('zoomIn').onclick=()=>{zoom=Math.min(1.7,zoom+.2);renderGlobe()};$('zoomOut').onclick=()=>{zoom=Math.max(.7,zoom-.2);renderGlobe()};
 const fullscreenButton=$('fullscreen');
 if(document.fullscreenEnabled && document.documentElement.requestFullscreen){
  fullscreenButton.hidden=false;
  fullscreenButton.onclick=async()=>{
   try{
+   $('fullscreen-status').hidden=true;
    if(document.fullscreenElement) await document.exitFullscreen();
    else await document.documentElement.requestFullscreen();
   }catch(error){
-   fullscreenButton.textContent='Plein écran indisponible';
-   fullscreenButton.disabled=true;
+   $('fullscreen-status').textContent='Le plein écran n’a pas fonctionné. Tu peux réessayer ou continuer à jouer.';
+   $('fullscreen-status').hidden=false;
   }
  };
  document.addEventListener('fullscreenchange',()=>{
