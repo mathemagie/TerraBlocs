@@ -104,7 +104,7 @@ function start(){rounds=shuffle(countries).slice(0,5);index=0;score=0;finished=f
 function show(){
  const c=rounds[index];answered=false;lon=c.lon;lat=c.lat;zoom=smallCountries.has(c.map)?1.7:1;
  $('round').innerHTML=String(index+1).padStart(2,'0')+' <i>/ 05</i>';$('score').textContent=score;
- $('hintText').hidden=true;$('hintText').textContent=c.hint;$('hintButton').innerHTML='💡 &nbsp; Besoin d’un indice ? <span>＋</span>';
+ $('hintText').hidden=true;$('hintText').textContent=c.hint;$('hintButton').innerHTML='💡 &nbsp; Indice <span>＋</span>';
  $('feedback').hidden=true;$('next').hidden=true;$('choices').innerHTML='';
  const options=shuffle([c,...shuffle(countries.filter(x=>x!==c)).slice(0,3)]);
  options.forEach(option=>{const b=document.createElement('button');b.className='choice';b.textContent=option.name;b.onclick=()=>answer(option,b);$('choices').append(b)});
@@ -114,11 +114,11 @@ function answer(option,button){
  if(answered)return;answered=true;const c=rounds[index],right=option===c;if(right)score++;$('score').textContent=score;
  [...$('choices').children].forEach(b=>{b.disabled=true;if(b.textContent.trim().endsWith(c.name))b.classList.add('correct')});if(!right)button.classList.add('wrong');
  $('feedback').innerHTML=(right?'<strong>Bravo, c’est '+c.flag+' '+c.name+' ! 🎉</strong> ':'<strong>Bien essayé ! C’était '+c.flag+' '+c.name+'.</strong> ')+c.fact;
- $('feedback').hidden=false;$('next').hidden=false;$('next').innerHTML=(index===4?'VOIR MON RÉSULTAT':'CONTINUER L’AVENTURE')+' <span>→</span>';
+ $('feedback').hidden=false;$('next').hidden=false;$('next').innerHTML=(index===4?'VOIR LE RÉSULTAT':'SUIVANT')+' <span>→</span>';
 }
-$('next').onclick=()=>{if(finished){start();return}if(index<4){index++;show();return}finished=true;$('choices').innerHTML='';$('feedback').innerHTML='<strong>Expédition terminée ! 🌟</strong> Tu as trouvé '+score+' pays sur 5. Continue à explorer le monde !';$('next').innerHTML='REPARTIR EN VOYAGE <span>→</span>'};
+$('next').onclick=()=>{if(finished){start();return}if(index<4){index++;show();return}finished=true;$('choices').innerHTML='';$('feedback').innerHTML='<strong>Expédition terminée ! 🌟</strong> Tu as trouvé '+score+' pays sur 5.';$('next').innerHTML='REJOUER <span>→</span>'};
 $('restart').onclick=()=>{if((index>0||answered)&&!finished&&!confirm('Recommencer la partie ? Ta progression sera perdue.'))return;start()};
-$('hintButton').onclick=()=>{const hidden=$('hintText').hidden;$('hintText').hidden=!hidden;$('hintButton').innerHTML='💡 &nbsp; Besoin d’un indice ? <span>'+(hidden?'−':'＋')+'</span>'};
+$('hintButton').onclick=()=>{const hidden=$('hintText').hidden;$('hintText').hidden=!hidden;$('hintButton').innerHTML='💡 &nbsp; Indice <span>'+(hidden?'−':'＋')+'</span>'};
 $('recenter').onclick=()=>{const c=rounds[index];lon=c.lon;lat=c.lat;zoom=smallCountries.has(c.map)?1.7:1;renderGlobe()};
 $('zoomIn').onclick=()=>{zoom=Math.min(1.7,zoom+.2);renderGlobe()};$('zoomOut').onclick=()=>{zoom=Math.max(.7,zoom-.2);renderGlobe()};
 const fullscreenButton=$('fullscreen');
@@ -130,7 +130,7 @@ if(document.fullscreenEnabled && document.documentElement.requestFullscreen){
    if(document.fullscreenElement) await document.exitFullscreen();
    else await document.documentElement.requestFullscreen();
   }catch(error){
-   $('fullscreen-status').textContent='Le plein écran n’a pas fonctionné. Tu peux réessayer ou continuer à jouer.';
+   $('fullscreen-status').textContent='Plein écran indisponible. Tu peux réessayer.';
    $('fullscreen-status').hidden=false;
   }
  };

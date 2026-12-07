@@ -34,3 +34,4 @@
 .fullscreen-status{position:absolute;right:5%;top:70px;z-index:5;max-width:320px;background:#fff3dc;color:#694520;border-radius:6px;padding:10px 12px;font-size:14px;line-height:1.4;box-shadow:0 4px 15px #0004}
 .fullscreen-status[hidden]{display:none}
 @media(max-width:500px){.recenter{right:15px;bottom:70px;font-size:13px}.fullscreen-status{top:105px;left:15px;right:15px}}
+.game-header{padding-top:28px}.game-header h1{margin:0}.panel{display:flex;flex-direction:column;justify-content:center}.panel .choices{margin-top:0}
