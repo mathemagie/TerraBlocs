@@ -104,7 +104,33 @@ function renderGlobe(){
   }
  }
 }
-function initialZoom(country){return smallCountries.has(country.map)?2.4:1.35}
+// Fit the country outline nearest the chosen map centre, ignoring distant territories.
+function initialZoom(country){
+ const feature=worldData.find(item=>item.name===country.map);
+ if(!feature)return 1.35;
+ const polygons=feature.geometry.type==='Polygon'?[feature.geometry.coordinates]:feature.geometry.coordinates;
+ const toRad=Math.PI/180,centerLat=country.lat*toRad,cos=Math.cos(centerLat),sin=Math.sin(centerLat);
+ let best=null;
+ for(const polygon of polygons){
+  const ring=polygon[0];if(!ring||!ring.length)continue;
+  let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
+  for(const [longitude,latitude] of ring){
+   const latRad=latitude*toRad,delta=((((longitude-country.lon)+180)%360+360)%360-180)*toRad;
+   const x=Math.cos(latRad)*Math.sin(delta);
+   const y=cos*Math.sin(latRad)-sin*Math.cos(latRad)*Math.cos(delta);
+   const front=sin*Math.sin(latRad)+cos*Math.cos(latRad)*Math.cos(delta);
+   if(front<0)continue;
+   minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y);
+  }
+  if(!Number.isFinite(minX))continue;
+  const dx=Math.max(minX,0,-maxX),dy=Math.max(minY,0,-maxY);
+  const distance=Math.hypot(dx,dy),area=(maxX-minX)*(maxY-minY);
+  if(!best||distance<best.distance-0.001||(Math.abs(distance-best.distance)<0.001&&area>best.area))best={minX,maxX,minY,maxY,distance,area};
+ }
+ if(!best)return 1.35;
+ const extent=Math.max(Math.abs(best.minX),Math.abs(best.maxX),Math.abs(best.minY),Math.abs(best.maxY),0.01);
+ return Math.max(1,Math.min(4.5,120/(155*extent)));
+}
 function start(){rounds=shuffle(countries).slice(0,ROUND_COUNT);index=0;correctCount=0;finished=false;$('gameHeader').hidden=false;$('game').hidden=false;$('endScreen').hidden=true;$('restart').hidden=false;show()}
 function show(){
  const c=rounds[index];answered=false;lon=c.lon;lat=c.lat;zoom=initialZoom(c);
@@ -127,7 +153,7 @@ $('replay').onclick=start;
 $('restart').onclick=()=>{if((index>0||answered)&&!finished&&!confirm('Recommencer la partie ? Ta progression sera perdue.'))return;start()};
 $('hintButton').onclick=()=>{const hidden=$('hintText').hidden;$('hintText').hidden=!hidden;$('hintButton').innerHTML='💡 &nbsp; Indice <span>'+(hidden?'−':'＋')+'</span>'};
 $('recenter').onclick=()=>{const c=rounds[index];lon=c.lon;lat=c.lat;zoom=initialZoom(c);renderGlobe()};
-$('zoomIn').onclick=()=>{zoom=Math.min(3.2,zoom+.25);renderGlobe()};$('zoomOut').onclick=()=>{zoom=Math.max(.7,zoom-.2);renderGlobe()};
+$('zoomIn').onclick=()=>{zoom=Math.min(5,zoom+.25);renderGlobe()};$('zoomOut').onclick=()=>{zoom=Math.max(.7,zoom-.2);renderGlobe()};
 const fullscreenButton=$('fullscreen');
 if(document.fullscreenEnabled && document.documentElement.requestFullscreen){
  fullscreenButton.hidden=false;
