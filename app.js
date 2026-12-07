@@ -121,6 +121,24 @@ $('next').onclick=()=>{if(finished){start();return}if(index<4){index++;show();re
 $('restart').onclick=()=>{if((index>0||answered)&&!finished&&!confirm('Recommencer la partie ? Ta progression sera perdue.'))return;start()};
 $('hintButton').onclick=()=>{const hidden=$('hintText').hidden;$('hintText').hidden=!hidden;$('hintButton').innerHTML='💡 &nbsp; Besoin d’un indice ? <span>'+(hidden?'−':'＋')+'</span>'};
 $('zoomIn').onclick=()=>{zoom=Math.min(1.7,zoom+.2);renderGlobe()};$('zoomOut').onclick=()=>{zoom=Math.max(.7,zoom-.2);renderGlobe()};
+const fullscreenButton=$('fullscreen');
+if(document.fullscreenEnabled && document.documentElement.requestFullscreen){
+ fullscreenButton.hidden=false;
+ fullscreenButton.onclick=async()=>{
+  try{
+   if(document.fullscreenElement) await document.exitFullscreen();
+   else await document.documentElement.requestFullscreen();
+  }catch(error){
+   fullscreenButton.textContent='Plein écran indisponible';
+   fullscreenButton.disabled=true;
+  }
+ };
+ document.addEventListener('fullscreenchange',()=>{
+  const active=Boolean(document.fullscreenElement);
+  fullscreenButton.textContent=active?'⛶  Quitter le plein écran':'⛶  Plein écran';
+  fullscreenButton.setAttribute('aria-pressed',String(active));
+ });
+}
 let drag=null;
 canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId)});
 canvas.addEventListener('pointermove',e=>{if(!drag)return;lon-=(e.clientX-drag.x)*.5/zoom;lat=Math.max(-85,Math.min(85,lat+(e.clientY-drag.y)*.5/zoom));drag={x:e.clientX,y:e.clientY};renderGlobe()});
