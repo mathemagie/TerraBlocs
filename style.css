@@ -71,3 +71,4 @@
 .end-icon{font-size:clamp(72px,12vw,130px);line-height:1}
 .end-screen .next{max-width:320px;font-size:18px;padding:17px}
 .final-score{font-size:clamp(20px,3vw,30px);font-weight:700;color:#d7e8d4;line-height:1.4;margin:0 0 28px}
+.globe-container canvas{image-rendering:auto}
