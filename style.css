@@ -50,3 +50,4 @@
  :fullscreen .globe-area{min-height:clamp(350px,60vh,650px)}
  :fullscreen .globe-container canvas{width:min(88%, calc(60vh - 90px))}
 }
+.recenter[hidden]{display:none}

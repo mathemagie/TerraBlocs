@@ -80,14 +80,17 @@ function buildTexture(target){
 const canvas=$('globe'),ctx=canvas.getContext('2d');
 function renderGlobe(){
  const size=360, image=ctx.createImageData(size,size),data=image.data,rad=155*zoom,clat=lat*Math.PI/180,clon=lon*Math.PI/180,cos=Math.cos(clat),sin=Math.sin(clat);
+ let countryVisible=false;
  for(let y=0;y<size;y++)for(let x=0;x<size;x++){
   const nx=(x-180)/rad,ny=(180-y)/rad,d=nx*nx+ny*ny;if(d>1)continue;
   const z=Math.sqrt(1-d),latitude=Math.asin(ny*cos+z*sin),longitude=clon+Math.atan2(nx,z*cos-ny*sin);
   let u=Math.floor((((longitude/(2*Math.PI)+.5)%1+1)%1)*1440),v=Math.max(0,Math.min(719,Math.floor((.5-latitude/Math.PI)*720)));
   const source=(v*1440+u)*4,dest=(y*size+x)*4,shade=.76+.24*z;
+  if(texture[source]===244 && texture[source+1]===198 && texture[source+2]===95)countryVisible=true;
   data[dest]=texture[source]*shade;data[dest+1]=texture[source+1]*shade;data[dest+2]=texture[source+2]*shade;data[dest+3]=255;
  }
  ctx.putImageData(image,0,0);
+ $('recenter').hidden=countryVisible;
  // A ring helps locate small countries without covering their shape.
  const country=rounds[index];
  if(country && smallCountries.has(country.map)){
