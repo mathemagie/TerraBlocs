@@ -63,6 +63,7 @@ const countries=[
  {name:'Nouvelle-Zélande',map:'New Zealand',flag:'🇳🇿',lat:-41,lon:173,hint:'Ce pays d’Océanie se trouve au sud-est de l’Australie.',fact:'La capitale de la Nouvelle-Zélande est Wellington.'}
 ];
 const $=id=>document.getElementById(id);
+const ROUND_COUNT=15;
 function shuffle(array){const a=[...array];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 let rounds=[],index=0,score=0,answered=false,finished=false,lon=0,lat=0,zoom=1,texture;
 const smallCountries=new Set(['Belgium','Netherlands','Switzerland','Austria','Denmark','Portugal','Ireland','Iceland','Greece','Nepal','South Korea','Senegal','Tunisia','Ghana','Ivory Coast','Cuba','United Kingdom']);
@@ -104,10 +105,10 @@ function renderGlobe(){
  }
 }
 function initialZoom(country){return smallCountries.has(country.map)?2.4:1.35}
-function start(){rounds=shuffle(countries).slice(0,5);index=0;score=0;finished=false;show()}
+function start(){rounds=shuffle(countries).slice(0,ROUND_COUNT);index=0;score=0;finished=false;show()}
 function show(){
  const c=rounds[index];answered=false;lon=c.lon;lat=c.lat;zoom=initialZoom(c);
- $('round').innerHTML=String(index+1).padStart(2,'0')+' <i>/ 05</i>';$('score').textContent=score;
+ $('round').innerHTML=String(index+1).padStart(2,'0')+' <i>/ '+ROUND_COUNT+'</i>';$('score').textContent=score;
  $('hintText').hidden=true;$('hintText').textContent=c.hint;$('hintButton').innerHTML='💡 &nbsp; Indice <span>＋</span>';
  $('feedback').hidden=true;$('next').hidden=true;$('choices').innerHTML='';
  const options=shuffle([c,...shuffle(countries.filter(x=>x!==c)).slice(0,3)]);
@@ -118,9 +119,9 @@ function answer(option,button){
  if(answered)return;answered=true;const c=rounds[index],right=option===c;if(right)score++;$('score').textContent=score;
  [...$('choices').children].forEach(b=>{b.disabled=true;if(b.textContent.trim().endsWith(c.name))b.classList.add('correct')});if(!right)button.classList.add('wrong');
  $('feedback').innerHTML=(right?'<strong>Bravo, c’est '+c.flag+' '+c.name+' ! 🎉</strong> ':'<strong>Bien essayé ! C’était '+c.flag+' '+c.name+'.</strong> ')+c.fact;
- $('feedback').hidden=false;$('next').hidden=false;$('next').innerHTML=(index===4?'VOIR LE RÉSULTAT':'SUIVANT')+' <span>→</span>';
+ $('feedback').hidden=false;$('next').hidden=false;$('next').innerHTML=(index===rounds.length-1?'VOIR LE RÉSULTAT':'SUIVANT')+' <span>→</span>';
 }
-$('next').onclick=()=>{if(finished){start();return}if(index<4){index++;show();return}finished=true;$('choices').innerHTML='';$('feedback').innerHTML='<strong>Expédition terminée ! 🌟</strong> Tu as trouvé '+score+' pays sur 5.';$('next').innerHTML='REJOUER <span>→</span>'};
+$('next').onclick=()=>{if(finished){start();return}if(index<rounds.length-1){index++;show();return}finished=true;$('choices').innerHTML='';$('feedback').innerHTML='<strong>Expédition terminée ! 🌟</strong> Tu as trouvé '+score+' pays sur '+rounds.length+'.';$('next').innerHTML='REJOUER <span>→</span>'};
 $('restart').onclick=()=>{if((index>0||answered)&&!finished&&!confirm('Recommencer la partie ? Ta progression sera perdue.'))return;start()};
 $('hintButton').onclick=()=>{const hidden=$('hintText').hidden;$('hintText').hidden=!hidden;$('hintButton').innerHTML='💡 &nbsp; Indice <span>'+(hidden?'−':'＋')+'</span>'};
 $('recenter').onclick=()=>{const c=rounds[index];lon=c.lon;lat=c.lat;zoom=initialZoom(c);renderGlobe()};
