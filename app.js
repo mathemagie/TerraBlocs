@@ -129,7 +129,7 @@ function initialZoom(country){
  }
  if(!best)return 1.35;
  const extent=Math.max(Math.abs(best.minX),Math.abs(best.maxX),Math.abs(best.minY),Math.abs(best.maxY),0.01);
- return Math.max(1,Math.min(4.5,120/(155*extent)));
+ return Math.max(1,Math.min(3.2,90/(155*extent)));
 }
 function start(){rounds=shuffle(countries).slice(0,ROUND_COUNT);index=0;correctCount=0;finished=false;$('gameHeader').hidden=false;$('game').hidden=false;$('endScreen').hidden=true;$('restart').hidden=false;show()}
 function show(){
