@@ -100,9 +100,10 @@ function renderGlobe(){
   }
  }
 }
+function initialZoom(country){return smallCountries.has(country.map)?2.4:1.35}
 function start(){rounds=shuffle(countries).slice(0,5);index=0;score=0;finished=false;show()}
 function show(){
- const c=rounds[index];answered=false;lon=c.lon;lat=c.lat;zoom=smallCountries.has(c.map)?1.7:1;
+ const c=rounds[index];answered=false;lon=c.lon;lat=c.lat;zoom=initialZoom(c);
  $('round').innerHTML=String(index+1).padStart(2,'0')+' <i>/ 05</i>';$('score').textContent=score;
  $('hintText').hidden=true;$('hintText').textContent=c.hint;$('hintButton').innerHTML='💡 &nbsp; Indice <span>＋</span>';
  $('feedback').hidden=true;$('next').hidden=true;$('choices').innerHTML='';
@@ -119,8 +120,8 @@ function answer(option,button){
 $('next').onclick=()=>{if(finished){start();return}if(index<4){index++;show();return}finished=true;$('choices').innerHTML='';$('feedback').innerHTML='<strong>Expédition terminée ! 🌟</strong> Tu as trouvé '+score+' pays sur 5.';$('next').innerHTML='REJOUER <span>→</span>'};
 $('restart').onclick=()=>{if((index>0||answered)&&!finished&&!confirm('Recommencer la partie ? Ta progression sera perdue.'))return;start()};
 $('hintButton').onclick=()=>{const hidden=$('hintText').hidden;$('hintText').hidden=!hidden;$('hintButton').innerHTML='💡 &nbsp; Indice <span>'+(hidden?'−':'＋')+'</span>'};
-$('recenter').onclick=()=>{const c=rounds[index];lon=c.lon;lat=c.lat;zoom=smallCountries.has(c.map)?1.7:1;renderGlobe()};
-$('zoomIn').onclick=()=>{zoom=Math.min(1.7,zoom+.2);renderGlobe()};$('zoomOut').onclick=()=>{zoom=Math.max(.7,zoom-.2);renderGlobe()};
+$('recenter').onclick=()=>{const c=rounds[index];lon=c.lon;lat=c.lat;zoom=initialZoom(c);renderGlobe()};
+$('zoomIn').onclick=()=>{zoom=Math.min(3.2,zoom+.25);renderGlobe()};$('zoomOut').onclick=()=>{zoom=Math.max(.7,zoom-.2);renderGlobe()};
 const fullscreenButton=$('fullscreen');
 if(document.fullscreenEnabled && document.documentElement.requestFullscreen){
  fullscreenButton.hidden=false;

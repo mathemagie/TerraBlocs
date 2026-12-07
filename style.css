@@ -35,3 +35,18 @@
 .fullscreen-status[hidden]{display:none}
 @media(max-width:500px){.recenter{right:15px;bottom:70px;font-size:13px}.fullscreen-status{top:105px;left:15px;right:15px}}
 .game-header{padding-top:28px}.game-header h1{margin:0}.panel{display:flex;flex-direction:column;justify-content:center}.panel .choices{margin-top:0}
+
+/* Use the available screen in fullscreen, while allowing vertical scrolling. */
+:fullscreen body{min-height:100vh}
+:fullscreen main{max-width:none;padding:0 clamp(16px,3vw,56px)}
+:fullscreen .game-header{padding:clamp(16px,2vh,28px) 3px}
+:fullscreen .game{min-height:calc(100vh - 180px);grid-template-columns:minmax(0,1.55fr) minmax(330px,1fr)}
+:fullscreen .globe-area{min-height:calc(100vh - 180px)}
+:fullscreen .globe-container{inset:30px 20px 55px}
+:fullscreen .globe-container canvas{width:min(95%, calc(100vh - 245px));max-width:none}
+:fullscreen .panel{padding:clamp(24px,3vw,60px)}
+@media(max-width:850px){
+ :fullscreen .game{display:grid;grid-template-columns:1fr;min-height:0}
+ :fullscreen .globe-area{min-height:clamp(350px,60vh,650px)}
+ :fullscreen .globe-container canvas{width:min(88%, calc(60vh - 90px))}
+}
