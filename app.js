@@ -154,6 +154,20 @@ $('restart').onclick=()=>{if((index>0||answered)&&!finished&&!confirm('Recommenc
 $('hintButton').onclick=()=>{const hidden=$('hintText').hidden;$('hintText').hidden=!hidden;$('hintButton').innerHTML='💡 &nbsp; Indice <span>'+(hidden?'−':'＋')+'</span>'};
 $('recenter').onclick=()=>{const c=rounds[index];lon=c.lon;lat=c.lat;zoom=initialZoom(c);renderGlobe()};
 $('zoomIn').onclick=()=>{zoom=Math.min(5,zoom+.25);renderGlobe()};$('zoomOut').onclick=()=>{zoom=Math.max(.7,zoom-.2);renderGlobe()};
+const themeButton=$('theme');
+function setTheme(dark){
+ document.documentElement.dataset.theme=dark?'dark':'light';
+ themeButton.setAttribute('aria-pressed',String(dark));
+ themeButton.textContent=dark?'☀️ Mode clair':'🌙 Mode sombre';
+}
+let storedTheme=null;
+try{storedTheme=localStorage.getItem('terrablocs-theme')}catch(error){}
+setTheme(storedTheme==='dark');
+themeButton.onclick=()=>{
+ const dark=document.documentElement.dataset.theme!=='dark';
+ setTheme(dark);
+ try{localStorage.setItem('terrablocs-theme',dark?'dark':'light')}catch(error){}
+};
 const fullscreenButton=$('fullscreen');
 if(document.fullscreenEnabled && document.documentElement.requestFullscreen){
  fullscreenButton.hidden=false;

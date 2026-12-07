@@ -99,3 +99,29 @@ main{width:min(100%,1400px);margin:auto;padding:0 28px 30px}
  .fullscreen-status{top:105px;left:15px;right:15px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}
+
+/* Mode sombre : préserver le contraste des réponses et des indications. */
+:root[data-theme="dark"]{color-scheme:dark;--ink:#e4f2ee;--paper:#203d42;--line:#4e7370;background:#11262d}
+:root[data-theme="dark"] body{background:linear-gradient(180deg,#11262d,#193a39);color:#e4f2ee}
+:root[data-theme="dark"] header{background:#10282e;border-color:#41655e}
+:root[data-theme="dark"] .brand{color:#e4f3e8}
+:root[data-theme="dark"] .brand>span{background:#294b43;border-color:#4c7565}
+:root[data-theme="dark"] .brand div>span{color:#ffd47d}
+:root[data-theme="dark"] .top-button{background:#234247;border-color:#52756f;color:#e3f2e8}
+:root[data-theme="dark"] .top-button:hover{background:#315c57;border-color:#87b8a6}
+:root[data-theme="dark"] .game-header h1{color:#e6f4ee}
+:root[data-theme="dark"] .stats{background:#254548;border-color:#557e74}
+:root[data-theme="dark"] .stats small{color:#b4d2c7}
+:root[data-theme="dark"] .stats strong{color:#eefaf1}
+:root[data-theme="dark"] .stats i{color:#b4cfc5}
+:root[data-theme="dark"] .game{background:#203d42;border-color:#4d7770;box-shadow:0 8px 0 #294f49,0 16px 35px #06151880}
+:root[data-theme="dark"] .globe-area{background:#173f4c}
+:root[data-theme="dark"] .panel{background:#203d42}
+:root[data-theme="dark"] .choice{background:#2c5051;border-color:#70988a;color:#effbf0}
+:root[data-theme="dark"] .choice:hover:not(:disabled){background:#3a665a;border-color:#a6d8b2}
+:root[data-theme="dark"] .choice.correct{background:#376b46;border-color:#91d494;color:#fff}
+:root[data-theme="dark"] .choice.wrong{background:#704736;border-color:#e4a77d;color:#fff}
+:root[data-theme="dark"] .hint{background:#4a3e27;border-color:#967b4b}
+:root[data-theme="dark"] .hint button,:root[data-theme="dark"] .hint p{color:#ffebbd}
+:root[data-theme="dark"] .final-score{color:#c7e4d7}
+:root[data-theme="dark"] .fullscreen-status{background:#4a3e27;border-color:#b69860;color:#ffefce}
