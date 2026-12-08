@@ -65,7 +65,7 @@ const countries=[
 const $=id=>document.getElementById(id);
 const ROUND_COUNT=15;
 function shuffle(array){const a=[...array];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-let rounds=[],index=0,correctCount=0,answered=false,finished=false,lon=0,lat=0,zoom=1,texture,nextTimer=null;
+let rounds=[],index=0,correctCount=0,answered=false,finished=false,lon=0,lat=0,zoom=1,texture,nextTimer=null,countdownInterval=null,remainingMs=3000,countdownStarted=0,countdownPaused=false;
 const smallCountries=new Set(['Belgium','Netherlands','Switzerland','Austria','Denmark','Portugal','Ireland','Iceland','Greece','Nepal','South Korea','Senegal','Tunisia','Ghana','Ivory Coast','Cuba','United Kingdom']);
 const atlas=document.createElement('canvas');atlas.width=4096;atlas.height=2048;const ac=atlas.getContext('2d',{willReadFrequently:true});
 function buildTexture(target){
@@ -131,12 +131,12 @@ function initialZoom(country){
  const extent=Math.max(Math.abs(best.minX),Math.abs(best.maxX),Math.abs(best.minY),Math.abs(best.maxY),0.01);
  return Math.max(1,Math.min(3.2,90/(155*extent)));
 }
-function start(){clearTimeout(nextTimer);nextTimer=null;rounds=shuffle(countries).slice(0,ROUND_COUNT);index=0;correctCount=0;finished=false;$('gameHeader').hidden=false;$('game').hidden=false;$('endScreen').hidden=true;$('restart').hidden=false;show()}
+function start(){stopCountdown();rounds=shuffle(countries).slice(0,ROUND_COUNT);index=0;correctCount=0;finished=false;$('gameHeader').hidden=false;$('game').hidden=false;$('endScreen').hidden=true;$('restart').hidden=false;show()}
 function show(){
  const c=rounds[index];answered=false;lon=c.lon;lat=c.lat;zoom=initialZoom(c);
  $('round').innerHTML=String(index+1).padStart(2,'0')+' <i>/ '+ROUND_COUNT+'</i>';
  $('hint').hidden=false;$('hintText').hidden=true;$('hintText').textContent=c.hint;$('hintButton').innerHTML='💡 &nbsp; Indice <span>＋</span>';
- $('feedback').hidden=true;$('countdown').hidden=true;$('countdown').classList.remove('running');$('next').hidden=true;$('choices').innerHTML='';
+ $('feedback').hidden=true;$('countdown').hidden=true;$('countdown').classList.remove('running','paused');$('next').hidden=true;$('choices').innerHTML='';
  const options=shuffle([c,...shuffle(countries.filter(x=>x!==c)).slice(0,3)]);
  options.forEach(option=>{const b=document.createElement('button');b.className='choice';b.textContent=option.name;b.onclick=()=>answer(option,b);$('choices').append(b)});
  buildTexture(c.map);renderGlobe();
@@ -147,10 +147,31 @@ function answer(option,button){
  $('feedback').className='feedback '+(right?'feedback--right':'feedback--wrong');
  $('feedback').innerHTML='<span class="feedback-icon" aria-hidden="true">'+(right?'✓':'!')+'</span><div class="feedback-content"><strong class="feedback-title">'+(right?'Bravo, bonne réponse !':'Bien essayé !')+'</strong><span class="feedback-country">'+c.flag+' '+c.name+'</span><p>'+c.fact+'</p></div>';
  $('feedback').hidden=false;$('next').hidden=false;$('next').innerHTML=(index===rounds.length-1?'TERMINER':'SUIVANT')+' <span>→</span>';
- $('countdown').hidden=false;void $('countdown').offsetWidth;$('countdown').classList.add('running');
- nextTimer=setTimeout(advance,3000);
+ startCountdown();
 }
-function advance(){if(!answered||finished)return;clearTimeout(nextTimer);nextTimer=null;if(index<rounds.length-1){index++;show();return}finished=true;$('finalScore').textContent=correctCount+' bonne'+(correctCount===1?'':'s')+' réponse'+(correctCount===1?'':'s')+' sur '+rounds.length;$('gameHeader').hidden=true;$('game').hidden=true;$('restart').hidden=true;$('endScreen').hidden=false;$('replay').focus()}
+function advance(){if(!answered||finished)return;stopCountdown();if(index<rounds.length-1){index++;show();return}finished=true;$('finalScore').textContent=correctCount+' bonne'+(correctCount===1?'':'s')+' réponse'+(correctCount===1?'':'s')+' sur '+rounds.length;$('gameHeader').hidden=true;$('game').hidden=true;$('restart').hidden=true;$('endScreen').hidden=false;$('replay').focus()}
+function stopCountdown(){
+ clearTimeout(nextTimer);clearInterval(countdownInterval);nextTimer=null;countdownInterval=null;countdownPaused=false;
+}
+function updateCountdown(){
+ const left=countdownPaused?remainingMs:Math.max(0,remainingMs-(performance.now()-countdownStarted));
+ $('countdownText').textContent=countdownPaused?'En pause':(index===rounds.length-1?'Fin dans ':'Question suivante dans ')+Math.ceil(left/1000)+' s';
+}
+function resumeCountdown(){
+ countdownPaused=false;countdownStarted=performance.now();$('countdown').classList.remove('paused');
+ $('pauseCountdown').textContent='Pause';$('pauseCountdown').setAttribute('aria-pressed','false');
+ updateCountdown();countdownInterval=setInterval(updateCountdown,200);nextTimer=setTimeout(advance,remainingMs);
+}
+function startCountdown(){
+ stopCountdown();remainingMs=3000;$('countdown').hidden=false;void $('countdown').offsetWidth;
+ $('countdown').classList.add('running');resumeCountdown();
+}
+$('pauseCountdown').onclick=()=>{
+ if(countdownPaused){resumeCountdown();return}
+ remainingMs=Math.max(0,remainingMs-(performance.now()-countdownStarted));
+ clearTimeout(nextTimer);clearInterval(countdownInterval);nextTimer=null;countdownInterval=null;countdownPaused=true;
+ $('countdown').classList.add('paused');$('pauseCountdown').textContent='Reprendre';$('pauseCountdown').setAttribute('aria-pressed','true');updateCountdown();
+};
 $('next').onclick=advance;
 $('replay').onclick=start;
 $('restart').onclick=()=>{if((index>0||answered)&&!finished&&!confirm('Recommencer la partie ? Ta progression sera perdue.'))return;start()};
