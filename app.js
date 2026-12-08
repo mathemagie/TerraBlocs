@@ -65,7 +65,7 @@ const countries=[
 const $=id=>document.getElementById(id);
 const ROUND_COUNT=15;
 function shuffle(array){const a=[...array];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-let rounds=[],index=0,correctCount=0,answered=false,finished=false,lon=0,lat=0,zoom=1,texture;
+let rounds=[],index=0,correctCount=0,answered=false,finished=false,lon=0,lat=0,zoom=1,texture,nextTimer=null;
 const smallCountries=new Set(['Belgium','Netherlands','Switzerland','Austria','Denmark','Portugal','Ireland','Iceland','Greece','Nepal','South Korea','Senegal','Tunisia','Ghana','Ivory Coast','Cuba','United Kingdom']);
 const atlas=document.createElement('canvas');atlas.width=4096;atlas.height=2048;const ac=atlas.getContext('2d',{willReadFrequently:true});
 function buildTexture(target){
@@ -131,7 +131,7 @@ function initialZoom(country){
  const extent=Math.max(Math.abs(best.minX),Math.abs(best.maxX),Math.abs(best.minY),Math.abs(best.maxY),0.01);
  return Math.max(1,Math.min(3.2,90/(155*extent)));
 }
-function start(){rounds=shuffle(countries).slice(0,ROUND_COUNT);index=0;correctCount=0;finished=false;$('gameHeader').hidden=false;$('game').hidden=false;$('endScreen').hidden=true;$('restart').hidden=false;show()}
+function start(){clearTimeout(nextTimer);nextTimer=null;rounds=shuffle(countries).slice(0,ROUND_COUNT);index=0;correctCount=0;finished=false;$('gameHeader').hidden=false;$('game').hidden=false;$('endScreen').hidden=true;$('restart').hidden=false;show()}
 function show(){
  const c=rounds[index];answered=false;lon=c.lon;lat=c.lat;zoom=initialZoom(c);
  $('round').innerHTML=String(index+1).padStart(2,'0')+' <i>/ '+ROUND_COUNT+'</i>';
@@ -147,8 +147,10 @@ function answer(option,button){
  $('feedback').className='feedback '+(right?'feedback--right':'feedback--wrong');
  $('feedback').innerHTML='<span class="feedback-icon" aria-hidden="true">'+(right?'✓':'!')+'</span><div class="feedback-content"><strong class="feedback-title">'+(right?'Bravo, bonne réponse !':'Bien essayé !')+'</strong><span class="feedback-country">'+c.flag+' '+c.name+'</span><p>'+c.fact+'</p></div>';
  $('feedback').hidden=false;$('next').hidden=false;$('next').innerHTML=(index===rounds.length-1?'TERMINER':'SUIVANT')+' <span>→</span>';
+ nextTimer=setTimeout(advance,5000);
 }
-$('next').onclick=()=>{if(index<rounds.length-1){index++;show();return}finished=true;$('finalScore').textContent=correctCount+' bonne'+(correctCount===1?'':'s')+' réponse'+(correctCount===1?'':'s')+' sur '+rounds.length;$('gameHeader').hidden=true;$('game').hidden=true;$('restart').hidden=true;$('endScreen').hidden=false;$('replay').focus()};
+function advance(){if(!answered||finished)return;clearTimeout(nextTimer);nextTimer=null;if(index<rounds.length-1){index++;show();return}finished=true;$('finalScore').textContent=correctCount+' bonne'+(correctCount===1?'':'s')+' réponse'+(correctCount===1?'':'s')+' sur '+rounds.length;$('gameHeader').hidden=true;$('game').hidden=true;$('restart').hidden=true;$('endScreen').hidden=false;$('replay').focus()}
+$('next').onclick=advance;
 $('replay').onclick=start;
 $('restart').onclick=()=>{if((index>0||answered)&&!finished&&!confirm('Recommencer la partie ? Ta progression sera perdue.'))return;start()};
 $('hintButton').onclick=()=>{const hidden=$('hintText').hidden;$('hintText').hidden=!hidden;$('hintButton').innerHTML='💡 &nbsp; Indice <span>'+(hidden?'−':'＋')+'</span>'};
