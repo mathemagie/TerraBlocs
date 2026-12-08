@@ -2,7 +2,7 @@
 
 TerraBlocs est un jeu de géographie en français, inspiré de TerraGuessr et de l'univers des blocs. Il aide les enfants à apprendre à reconnaître les pays sur un globe interactif.
 
-**[Jouer à TerraBlocs](https://mathemagie.github.io/TerraBlocs/)**
+**[Jouer à TerraBlocs](https://mathemagie.github.io/terrablocs/)**
 
 ## Comment jouer ?
 
