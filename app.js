@@ -161,9 +161,7 @@ function setTheme(dark){
  themeButton.textContent=dark?'☀️':'🌙';
  themeButton.title=dark?'Activer le mode clair':'Activer le mode sombre';
 }
-let storedTheme=null;
-try{storedTheme=localStorage.getItem('terrablocs-theme')}catch(error){}
-setTheme(storedTheme==='dark');
+setTheme(document.documentElement.dataset.theme==='dark');
 themeButton.onclick=()=>{
  const dark=document.documentElement.dataset.theme!=='dark';
  setTheme(dark);
