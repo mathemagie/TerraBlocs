@@ -193,3 +193,9 @@ canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};canvas.
 canvas.addEventListener('pointermove',e=>{if(!drag)return;lon-=(e.clientX-drag.x)*.5/zoom;lat=Math.max(-85,Math.min(85,lat+(e.clientY-drag.y)*.5/zoom));drag={x:e.clientX,y:e.clientY};scheduleGlobeRender()});
 canvas.addEventListener('pointerup',()=>drag=null);canvas.addEventListener('pointercancel',()=>drag=null);
 start();
+// Reveal the interface together after its fonts are ready, without leaving it hidden on failure.
+if(document.fonts && document.fonts.ready){
+ document.fonts.ready.then(()=>document.documentElement.classList.remove('loading'),()=>document.documentElement.classList.remove('loading'));
+}else{
+ document.documentElement.classList.remove('loading');
+}
