@@ -12,6 +12,16 @@ TerraBlocs est un jeu de géographie en français, inspiré de TerraGuessr et de
 
 Une partie comporte **15 pays différents**, choisis parmi les 62 disponibles. Tu peux demander un indice, faire tourner le globe, zoomer et recentrer le pays s'il disparaît. Un mode plein écran est disponible sur les navigateurs compatibles.
 
+## Jouer à la manette PS4
+
+Connecte une manette DualShock 4 en USB ou en Bluetooth, ouvre le jeu dans un navigateur compatible et appuie sur un bouton pour l’activer. Les commandes apparaissent à l’écran une fois la manette reconnue.
+
+- **Croix directionnelle** : choisir une réponse ; **✕** : valider, passer à la suite ou rejouer.
+- **Joystick gauche** : tourner le globe ; **L1 / R1** : dézoomer / zoomer.
+- **△** : afficher l’indice ; **□** : mettre le décompte en pause ou le reprendre.
+
+Le navigateur doit reconnaître la manette avec le mapping standard. Le clavier, la souris et le tactile restent disponibles.
+
 ## Lancer le jeu sur son ordinateur
 
 Ouvre simplement `index.html` dans un navigateur moderne. Le jeu ne nécessite ni installation de dépendances ni serveur.
@@ -29,6 +39,7 @@ Puis ouvre [localhost:8000](http://localhost:8000/) dans ton navigateur.
 - `index.html` : structure de la page.
 - `style.css` : apparence et adaptation aux écrans.
 - `app.js` : pays, règles du jeu et globe interactif.
+- `gamepad.js` : commandes des manettes compatibles.
 - `world-data.js` : données géographiques utilisées pour dessiner les pays.
 - `AGENTS.md` : guide de contribution.
 
