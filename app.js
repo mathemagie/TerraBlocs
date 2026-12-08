@@ -79,8 +79,9 @@ function buildTexture(target){
  texture=ac.getImageData(0,0,atlas.width,atlas.height).data;
 }
 const canvas=$('globe'),ctx=canvas.getContext('2d');
-function renderGlobe(){
- const size=canvas.width,center=size/2, image=ctx.createImageData(size,size),data=image.data,rad=size*155/360*zoom,clat=lat*Math.PI/180,clon=lon*Math.PI/180,cos=Math.cos(clat),sin=Math.sin(clat);
+const overview=$('overview'),overviewCtx=overview.getContext('2d');
+function drawGlobe(target,targetCtx,viewZoom,isOverview){
+ const size=target.width,center=size/2, image=targetCtx.createImageData(size,size),data=image.data,rad=size*155/360*viewZoom,clat=lat*Math.PI/180,clon=lon*Math.PI/180,cos=Math.cos(clat),sin=Math.sin(clat);
  let countryVisible=false;
  for(let y=0;y<size;y++)for(let x=0;x<size;x++){
   const nx=(x-center)/rad,ny=(center-y)/rad,d=nx*nx+ny*ny;if(d>1)continue;
@@ -90,19 +91,23 @@ function renderGlobe(){
   if(texture[source]===244 && texture[source+1]===198 && texture[source+2]===95)countryVisible=true;
   data[dest]=texture[source]*shade;data[dest+1]=texture[source+1]*shade;data[dest+2]=texture[source+2]*shade;data[dest+3]=255;
  }
- ctx.putImageData(image,0,0);
- $('recenter').hidden=countryVisible;
+ targetCtx.putImageData(image,0,0);
+ if(!isOverview)$('recenter').hidden=countryVisible;
  // A ring helps locate small countries without covering their shape.
  const country=rounds[index];
- if(country && smallCountries.has(country.map)){
+ if(country && (isOverview||smallCountries.has(country.map))){
   const targetLat=country.lat*Math.PI/180,delta=country.lon*Math.PI/180-clon;
   const visibility=sin*Math.sin(targetLat)+cos*Math.cos(targetLat)*Math.cos(delta);
   if(visibility>0){
    const px=center+rad*Math.cos(targetLat)*Math.sin(delta);
    const py=center-rad*(cos*Math.sin(targetLat)-sin*Math.cos(targetLat)*Math.cos(delta));
-   ctx.strokeStyle='#fff3b0';ctx.lineWidth=2*size/360;ctx.beginPath();ctx.arc(px,py,12*size/360,0,Math.PI*2);ctx.stroke();
+   targetCtx.strokeStyle='#fff3b0';targetCtx.lineWidth=isOverview?2:2*size/360;targetCtx.beginPath();targetCtx.arc(px,py,isOverview?5:12*size/360,0,Math.PI*2);targetCtx.stroke();
   }
  }
+}
+function renderGlobe(){
+ drawGlobe(canvas,ctx,zoom,false);
+ drawGlobe(overview,overviewCtx,1,true);
 }
 // Fit the country outline nearest the chosen map centre, ignoring distant territories.
 function initialZoom(country){
