@@ -136,7 +136,7 @@ function show(){
  const c=rounds[index];answered=false;lon=c.lon;lat=c.lat;zoom=initialZoom(c);
  $('round').innerHTML=String(index+1).padStart(2,'0')+' <i>/ '+ROUND_COUNT+'</i>';
  $('hint').hidden=false;$('hintText').hidden=true;$('hintText').textContent=c.hint;$('hintButton').innerHTML='💡 &nbsp; Indice <span>＋</span>';
- $('feedback').hidden=true;$('next').hidden=true;$('choices').innerHTML='';
+ $('feedback').hidden=true;$('countdown').hidden=true;$('countdown').classList.remove('running');$('next').hidden=true;$('choices').innerHTML='';
  const options=shuffle([c,...shuffle(countries.filter(x=>x!==c)).slice(0,3)]);
  options.forEach(option=>{const b=document.createElement('button');b.className='choice';b.textContent=option.name;b.onclick=()=>answer(option,b);$('choices').append(b)});
  buildTexture(c.map);renderGlobe();
@@ -147,7 +147,8 @@ function answer(option,button){
  $('feedback').className='feedback '+(right?'feedback--right':'feedback--wrong');
  $('feedback').innerHTML='<span class="feedback-icon" aria-hidden="true">'+(right?'✓':'!')+'</span><div class="feedback-content"><strong class="feedback-title">'+(right?'Bravo, bonne réponse !':'Bien essayé !')+'</strong><span class="feedback-country">'+c.flag+' '+c.name+'</span><p>'+c.fact+'</p></div>';
  $('feedback').hidden=false;$('next').hidden=false;$('next').innerHTML=(index===rounds.length-1?'TERMINER':'SUIVANT')+' <span>→</span>';
- nextTimer=setTimeout(advance,5000);
+ $('countdown').hidden=false;void $('countdown').offsetWidth;$('countdown').classList.add('running');
+ nextTimer=setTimeout(advance,3000);
 }
 function advance(){if(!answered||finished)return;clearTimeout(nextTimer);nextTimer=null;if(index<rounds.length-1){index++;show();return}finished=true;$('finalScore').textContent=correctCount+' bonne'+(correctCount===1?'':'s')+' réponse'+(correctCount===1?'':'s')+' sur '+rounds.length;$('gameHeader').hidden=true;$('game').hidden=true;$('restart').hidden=true;$('endScreen').hidden=false;$('replay').focus()}
 $('next').onclick=advance;
