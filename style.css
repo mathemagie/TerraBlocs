@@ -125,3 +125,7 @@ main{width:min(100%,1400px);margin:auto;padding:0 28px 30px}
 :root[data-theme="dark"] .hint button,:root[data-theme="dark"] .hint p{color:#ffebbd}
 :root[data-theme="dark"] .final-score{color:#c7e4d7}
 :root[data-theme="dark"] .fullscreen-status{background:#4a3e27;border-color:#b69860;color:#ffefce}
+
+.top-right .top-button{width:48px;height:48px;min-height:48px;padding:0;display:grid;place-items:center;font-size:23px;line-height:1}
+.top-right .top-button[hidden]{display:none}
+@media(max-width:500px){.top-right .top-button{width:44px;height:44px;min-height:44px;font-size:21px}}

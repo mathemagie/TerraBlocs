@@ -158,7 +158,8 @@ const themeButton=$('theme');
 function setTheme(dark){
  document.documentElement.dataset.theme=dark?'dark':'light';
  themeButton.setAttribute('aria-pressed',String(dark));
- themeButton.textContent=dark?'☀️ Mode clair':'🌙 Mode sombre';
+ themeButton.textContent=dark?'☀️':'🌙';
+ themeButton.title=dark?'Activer le mode clair':'Activer le mode sombre';
 }
 let storedTheme=null;
 try{storedTheme=localStorage.getItem('terrablocs-theme')}catch(error){}
@@ -183,7 +184,8 @@ if(document.fullscreenEnabled && document.documentElement.requestFullscreen){
  };
  document.addEventListener('fullscreenchange',()=>{
   const active=Boolean(document.fullscreenElement);
-  fullscreenButton.textContent=active?'⛶  Quitter le plein écran':'⛶  Plein écran';
+  fullscreenButton.textContent=active?'⊡':'⛶';
+  fullscreenButton.title=active?'Quitter le plein écran':'Activer le plein écran';
   fullscreenButton.setAttribute('aria-pressed',String(active));
  });
 }
