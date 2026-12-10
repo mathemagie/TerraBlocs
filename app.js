@@ -68,11 +68,17 @@ function shuffle(array){const a=[...array];for(let i=a.length-1;i>0;i--){const j
 let rounds=[],index=0,correctCount=0,answered=false,finished=false,lon=0,lat=0,zoom=1,texture,nextTimer=null,countdownInterval=null,remainingMs=3000,countdownStarted=0,countdownPaused=false;
 const smallCountries=new Set(['Belgium','Netherlands','Switzerland','Austria','Denmark','Portugal','Ireland','Iceland','Greece','Nepal','South Korea','Senegal','Tunisia','Ghana','Ivory Coast','Cuba','United Kingdom']);
 const atlas=document.createElement('canvas');atlas.width=4096;atlas.height=2048;const ac=atlas.getContext('2d',{willReadFrequently:true});
+let missedCountries = [];
 function buildTexture(target){
- ac.fillStyle='#387e90';ac.fillRect(0,0,atlas.width,atlas.height);
+ ac.fillStyle='#33778a';ac.fillRect(0,0,atlas.width,atlas.height);
+ // Meridians and parallels remain faintly visible over the ocean.
+ ac.strokeStyle='#418292';ac.lineWidth=1.5;ac.beginPath();
+ for(let i=1;i<24;i++){const x=i*atlas.width/24;ac.moveTo(x,0);ac.lineTo(x,atlas.height)}
+ for(let i=1;i<12;i++){const y=i*atlas.height/12;ac.moveTo(0,y);ac.lineTo(atlas.width,y)}
+ ac.stroke();
  for(const feature of worldData){
   const highlighted=feature.name===target;
-  ac.fillStyle=highlighted?'#f4c65f':'#88b770';ac.strokeStyle=highlighted?'#ffe6a0':'#618f63';ac.lineWidth=(highlighted?2.3:1)*atlas.width/1440;
+  ac.fillStyle=highlighted?'#f4c65f':'#96b982';ac.strokeStyle=highlighted?'#ffe6a0':'#618668';ac.lineWidth=(highlighted?2.3:1)*atlas.width/1440;
   const polygons=feature.geometry.type==='Polygon'?[feature.geometry.coordinates]:feature.geometry.coordinates;
   for(const polygon of polygons){ac.beginPath();for(const ring of polygon){ring.forEach(([x,y],i)=>{const px=(x+180)*atlas.width/360,py=(90-y)*atlas.height/180;i?ac.lineTo(px,py):ac.moveTo(px,py)});ac.closePath()}ac.fill('evenodd');ac.stroke()}
  }
@@ -81,13 +87,15 @@ function buildTexture(target){
 const canvas=$('globe'),ctx=canvas.getContext('2d');
 const overview=$('overview'),overviewCtx=overview.getContext('2d');
 function drawGlobe(target,targetCtx,viewZoom,isOverview){
- const size=target.width,center=size/2, image=targetCtx.createImageData(size,size),data=image.data,rad=size*155/360*viewZoom,clat=lat*Math.PI/180,clon=lon*Math.PI/180,cos=Math.cos(clat),sin=Math.sin(clat);
+ const width=target.width,height=target.height,size=Math.min(width,height);
+ const centerX=width/2,centerY=height/2;
+ const image=targetCtx.createImageData(width,height),data=image.data,rad=size*155/360*viewZoom,clat=lat*Math.PI/180,clon=lon*Math.PI/180,cos=Math.cos(clat),sin=Math.sin(clat);
  let countryVisible=false;
- for(let y=0;y<size;y++)for(let x=0;x<size;x++){
-  const nx=(x-center)/rad,ny=(center-y)/rad,d=nx*nx+ny*ny;if(d>1)continue;
+ for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+  const nx=(x-centerX)/rad,ny=(centerY-y)/rad,d=nx*nx+ny*ny;if(d>1)continue;
   const z=Math.sqrt(1-d),latitude=Math.asin(ny*cos+z*sin),longitude=clon+Math.atan2(nx,z*cos-ny*sin);
   let u=Math.floor((((longitude/(2*Math.PI)+.5)%1+1)%1)*atlas.width),v=Math.max(0,Math.min(atlas.height-1,Math.floor((.5-latitude/Math.PI)*atlas.height)));
-  const source=(v*atlas.width+u)*4,dest=(y*size+x)*4,shade=.76+.24*z;
+  const source=(v*atlas.width+u)*4,dest=(y*width+x)*4,shade=.76+.24*z;
   if(texture[source]===244 && texture[source+1]===198 && texture[source+2]===95)countryVisible=true;
   data[dest]=texture[source]*shade;data[dest+1]=texture[source+1]*shade;data[dest+2]=texture[source+2]*shade;data[dest+3]=255;
  }
@@ -99,13 +107,22 @@ function drawGlobe(target,targetCtx,viewZoom,isOverview){
   const targetLat=country.lat*Math.PI/180,delta=country.lon*Math.PI/180-clon;
   const visibility=sin*Math.sin(targetLat)+cos*Math.cos(targetLat)*Math.cos(delta);
   if(visibility>0){
-   const px=center+rad*Math.cos(targetLat)*Math.sin(delta);
-   const py=center-rad*(cos*Math.sin(targetLat)-sin*Math.cos(targetLat)*Math.cos(delta));
+   const px=centerX+rad*Math.cos(targetLat)*Math.sin(delta);
+   const py=centerY-rad*(cos*Math.sin(targetLat)-sin*Math.cos(targetLat)*Math.cos(delta));
    targetCtx.strokeStyle='#fff3b0';targetCtx.lineWidth=isOverview?2:2*size/360;targetCtx.beginPath();targetCtx.arc(px,py,isOverview?5:12*size/360,0,Math.PI*2);targetCtx.stroke();
   }
  }
 }
 function renderGlobe(){
+ const box=canvas.getBoundingClientRect();
+ if(!box.width || !box.height)return;
+ // Match the visible viewport and bound the work of rotating a high-density screen.
+ const density=Math.min(window.devicePixelRatio || 1,2,Math.sqrt(1000000/(box.width*box.height)));
+ const width=Math.max(1,Math.round(box.width*density)),height=Math.max(1,Math.round(box.height*density));
+ if(canvas.width!==width)canvas.width=width;
+ if(canvas.height!==height)canvas.height=height;
+ $('zoomIn').disabled=zoom>=5;
+ $('zoomOut').disabled=zoom<=.7;
  drawGlobe(canvas,ctx,zoom,false);
  drawGlobe(overview,overviewCtx,1,true);
 }
@@ -136,25 +153,69 @@ function initialZoom(country){
  const extent=Math.max(Math.abs(best.minX),Math.abs(best.maxX),Math.abs(best.minY),Math.abs(best.maxY),0.01);
  return Math.max(1,Math.min(3.2,90/(155*extent)));
 }
-function start(){stopCountdown();rounds=shuffle(countries).slice(0,ROUND_COUNT);index=0;correctCount=0;finished=false;$('gameHeader').hidden=false;$('game').hidden=false;$('endScreen').hidden=true;$('restart').hidden=false;show()}
+function start(){
+ stopCountdown();
+ rounds=shuffle(countries).slice(0,ROUND_COUNT);
+ index=0;correctCount=0;finished=false;missedCountries=[];
+ $('review').open=false;
+ $('game').hidden=false;$('endScreen').hidden=true;$('restart').hidden=false;
+ show();
+}
 function show(){
  const c=rounds[index];answered=false;lon=c.lon;lat=c.lat;zoom=initialZoom(c);
- $('round').innerHTML=String(index+1).padStart(2,'0')+' <i>/ '+ROUND_COUNT+'</i>';
- $('hint').hidden=false;$('hintText').hidden=true;$('hintText').textContent=c.hint;$('hintButton').innerHTML='💡 &nbsp; Indice <span>＋</span>';
- $('feedback').hidden=true;$('countdown').hidden=true;$('countdown').classList.remove('running','paused');$('next').hidden=true;$('choices').innerHTML='';
+ $('round').textContent='Manche '+(index+1)+' sur '+rounds.length;
+ $('progress').max=rounds.length;$('progress').value=index+1;
+ $('hint').hidden=false;$('hintText').hidden=true;$('hintText').textContent=c.hint;
+ $('hintButton').setAttribute('aria-expanded','false');
+ $('feedback').hidden=true;$('countdown').hidden=true;$('countdown').classList.remove('running','paused');$('next').hidden=true;
+ const choices=$('choices');choices.replaceChildren();choices.hidden=false;
  const options=shuffle([c,...shuffle(countries.filter(x=>x!==c)).slice(0,3)]);
- options.forEach(option=>{const b=document.createElement('button');b.className='choice';b.textContent=option.name;b.onclick=()=>answer(option,b);$('choices').append(b)});
+ options.forEach((option,i)=>{
+  const button=document.createElement('button'),key=document.createElement('kbd');
+  key.textContent=String(i+1);key.setAttribute('aria-hidden','true');
+  button.className='choice';button.setAttribute('aria-keyshortcuts',key.textContent);
+  button.append(key,option.name);button.onclick=()=>answer(option);choices.append(button);
+ });
  buildTexture(c.map);renderGlobe();
 }
-function answer(option,button){
- if(answered)return;answered=true;$('hint').hidden=true;const c=rounds[index],right=option===c;if(right)correctCount++;
- [...$('choices').children].forEach(b=>{b.disabled=true;if(b.textContent.trim().endsWith(c.name))b.classList.add('correct')});if(!right)button.classList.add('wrong');
+function answer(option){
+ if(answered || finished)return;
+ const country=rounds[index],right=option===country;
+ answered=true;
+ if(right)correctCount++;else missedCountries.push(country);
+ for(const button of $('choices').children)button.disabled=true;
+ $('choices').hidden=true;$('hint').hidden=true;
  $('feedback').className='feedback '+(right?'feedback--right':'feedback--wrong');
- $('feedback').innerHTML='<span class="feedback-icon" aria-hidden="true">'+(right?'✓':'!')+'</span><div class="feedback-content"><strong class="feedback-title">'+(right?'Bravo, bonne réponse !':'Bien essayé !')+'</strong><span class="feedback-country">'+c.flag+' '+c.name+'</span><p>'+c.fact+'</p></div>';
- $('feedback').hidden=false;$('next').hidden=false;$('next').innerHTML=(index===rounds.length-1?'TERMINER':'SUIVANT')+' <span>→</span>';
+ $('feedbackIcon').textContent=right?'✓':'↳';
+ $('feedbackTitle').textContent=right?'Bonne réponse !':'La bonne réponse était';
+ $('countryFlag').textContent=country.flag;$('countryName').textContent=country.name;$('countryFact').textContent=country.fact;
+ $('feedback').hidden=false;$('next').hidden=false;
+ $('nextLabel').textContent=index===rounds.length-1?'Voir le résultat':'Suivant';
+ $('feedback').focus({preventScroll:true});
  startCountdown();
 }
-function advance(){if(!answered||finished)return;stopCountdown();if(index<rounds.length-1){index++;show();return}finished=true;$('finalScore').textContent=correctCount+' bonne'+(correctCount===1?'':'s')+' réponse'+(correctCount===1?'':'s')+' sur '+rounds.length;$('gameHeader').hidden=true;$('game').hidden=true;$('restart').hidden=true;$('endScreen').hidden=false;$('replay').focus()}
+function advance(){
+ if(!answered||finished)return;
+ stopCountdown();
+ if(index<rounds.length-1){
+  const returnFocus=$('feedback')===document.activeElement || $('next')===document.activeElement || $('pauseCountdown')===document.activeElement;
+  index++;show();
+  if(returnFocus){
+   $('choices').firstElementChild.focus({preventScroll:true});
+   if(matchMedia('(max-width: 760px)').matches && $('gameHeader').getBoundingClientRect().top<0){
+    $('gameHeader').scrollIntoView({block:'start'});
+   }
+  }
+  return;
+ }
+ finished=true;
+ $('finalScore').textContent=correctCount+' bonne'+(correctCount>1?'s':'')+' réponse'+(correctCount>1?'s':'')+' sur '+rounds.length;
+ $('review').hidden=missedCountries.length===0;
+ $('reviewCountries').replaceChildren(...missedCountries.map(country=>{
+  const item=document.createElement('li');item.textContent=country.flag+' '+country.name;return item;
+ }));
+ $('game').hidden=true;$('restart').hidden=true;$('endScreen').hidden=false;$('replay').focus();
+}
 function stopCountdown(){
  clearTimeout(nextTimer);clearInterval(countdownInterval);nextTimer=null;countdownInterval=null;countdownPaused=false;
 }
@@ -178,16 +239,25 @@ $('pauseCountdown').onclick=()=>{
  $('countdown').classList.add('paused');$('pauseCountdown').textContent='Reprendre';$('pauseCountdown').setAttribute('aria-pressed','true');updateCountdown();
 };
 $('next').onclick=advance;
-$('replay').onclick=start;
+$('replay').onclick=()=>{start();$('choices').firstElementChild.focus({preventScroll:true})};
+document.addEventListener('keydown',event=>{
+ if(event.defaultPrevented || event.repeat || event.ctrlKey || event.altKey || event.metaKey || answered || finished)return;
+ if(/^[1-4]$/.test(event.key)){
+  event.preventDefault();$('choices').children[Number(event.key)-1].click();
+ }
+});
 $('restart').onclick=()=>{if((index>0||answered)&&!finished&&!confirm('Recommencer la partie ? Ta progression sera perdue.'))return;start()};
-$('hintButton').onclick=()=>{const hidden=$('hintText').hidden;$('hintText').hidden=!hidden;$('hintButton').innerHTML='💡 &nbsp; Indice <span>'+(hidden?'−':'＋')+'</span>'};
+$('hintButton').onclick=()=>{
+ const open=$('hintText').hidden;
+ $('hintText').hidden=!open;$('hintButton').setAttribute('aria-expanded',String(open));
+};
 $('recenter').onclick=()=>{const c=rounds[index];lon=c.lon;lat=c.lat;zoom=initialZoom(c);renderGlobe()};
 $('zoomIn').onclick=()=>{zoom=Math.min(5,zoom+.25);renderGlobe()};$('zoomOut').onclick=()=>{zoom=Math.max(.7,zoom-.2);renderGlobe()};
 const themeButton=$('theme');
 function setTheme(dark){
  document.documentElement.dataset.theme=dark?'dark':'light';
  themeButton.setAttribute('aria-pressed',String(dark));
- themeButton.textContent=dark?'☀️':'🌙';
+ themeButton.querySelector('use').setAttribute('href',dark?'#sun':'#moon');
  themeButton.title=dark?'Activer le mode clair':'Activer le mode sombre';
 }
 setTheme(document.documentElement.dataset.theme==='dark');
@@ -211,7 +281,7 @@ if(document.fullscreenEnabled && document.documentElement.requestFullscreen){
  };
  document.addEventListener('fullscreenchange',()=>{
   const active=Boolean(document.fullscreenElement);
-  fullscreenButton.textContent=active?'⊡':'⛶';
+  fullscreenButton.querySelector('use').setAttribute('href',active?'#collapse':'#expand');
   fullscreenButton.title=active?'Quitter le plein écran':'Activer le plein écran';
   fullscreenButton.setAttribute('aria-pressed',String(active));
  });
@@ -222,9 +292,6 @@ canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};canvas.
 canvas.addEventListener('pointermove',e=>{if(!drag)return;lon-=(e.clientX-drag.x)*.5/zoom;lat=Math.max(-85,Math.min(85,lat+(e.clientY-drag.y)*.5/zoom));drag={x:e.clientX,y:e.clientY};scheduleGlobeRender()});
 canvas.addEventListener('pointerup',()=>drag=null);canvas.addEventListener('pointercancel',()=>drag=null);
 start();
-// Reveal the interface together after its fonts are ready, without leaving it hidden on failure.
-if(document.fonts && document.fonts.ready){
- document.fonts.ready.then(()=>document.documentElement.classList.remove('loading'),()=>document.documentElement.classList.remove('loading'));
-}else{
- document.documentElement.classList.remove('loading');
-}
+if(window.ResizeObserver)new ResizeObserver(scheduleGlobeRender).observe(canvas.parentElement);
+else window.addEventListener('resize',scheduleGlobeRender);
+document.documentElement.classList.remove('loading');
