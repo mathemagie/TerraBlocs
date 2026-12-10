@@ -132,9 +132,15 @@ h1 { margin: 0; font-size: clamp(34px, 3.8vw, 64px); font-weight: 720; line-heig
 .recenter { position: absolute; right: 12px; bottom: 12px; padding: 8px 12px; min-height: 44px; border-radius: 8px; }
 .feedback { border-left: 4px solid var(--accent); padding: 4px 0 4px 16px; }
 .feedback:focus { outline: none; }
-.feedback--wrong { border-color: var(--gold); }
+.feedback--wrong {
+  border-color: var(--gold); border-radius: 0 12px 12px 0;
+  padding: 12px 16px; background: var(--gold-tint);
+}
 .feedback-heading { display: flex; align-items: center; gap: 7px; color: var(--accent); font-size: 18px; }
 .feedback--wrong .feedback-heading { color: var(--gold); }
+.feedback-choice {
+  margin: 8px 0 0; color: var(--muted); font-size: 14px; line-height: 1.35;
+}
 #feedbackIcon { font-weight: 900; }
 .feedback-country { font-size: clamp(25px, 2.4vw, 38px); line-height: 1.2; margin: 8px 0 4px; letter-spacing: -.035em; }
 #countryFact { margin: 0; font-size: 17px; }

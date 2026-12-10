@@ -186,12 +186,16 @@ function answer(option){
  for(const button of $('choices').children)button.disabled=true;
  $('choices').hidden=true;$('hint').hidden=true;
  $('feedback').className='feedback '+(right?'feedback--right':'feedback--wrong');
- $('feedbackIcon').textContent=right?'✓':'↳';
- $('feedbackTitle').textContent=right?'Bonne réponse !':'La bonne réponse était';
+ $('feedbackIcon').textContent=right?'✓':'⌖';
+ $('feedbackTitle').textContent=right?'Bonne réponse !':'Le pays doré était…';
  $('countryFlag').textContent=country.flag;$('countryName').textContent=country.name;$('countryFact').textContent=country.fact;
+ $('chosenCountry').hidden=right;
+ $('chosenCountry').textContent=right?'':'Tu avais choisi '+option.name+'.';
+ $('feedback').setAttribute('aria-describedby',right?'countryName countryFact':'countryName countryFact chosenCountry');
  $('feedback').hidden=false;$('next').hidden=false;
  $('nextLabel').textContent=index===rounds.length-1?'Voir le résultat':'Suivant';
  $('feedback').focus({preventScroll:true});
+ if(!right && !$('recenter').hidden)$('recenter').click();
  startCountdown();
 }
 function advance(){

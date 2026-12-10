@@ -55,10 +55,11 @@
           <button id="hintButton" aria-expanded="false" aria-controls="hintText"><svg aria-hidden="true"><use href="#bulb"/></svg>Indice<span aria-hidden="true"></span></button>
           <p id="hintText" hidden></p>
         </div>
-        <div id="feedback" class="feedback" tabindex="-1" hidden>
+        <div id="feedback" class="feedback" role="group" aria-labelledby="feedbackTitle" aria-describedby="countryName countryFact" tabindex="-1" hidden>
           <div class="feedback-heading"><span id="feedbackIcon" aria-hidden="true"></span><strong id="feedbackTitle"></strong></div>
           <p class="feedback-country"><span id="countryFlag" aria-hidden="true"></span> <b id="countryName"></b></p>
           <p id="countryFact"></p>
+          <p id="chosenCountry" class="feedback-choice" hidden></p>
         </div>
         <div id="countdown" class="countdown-group" hidden>
           <div class="countdown-info"><span id="countdownText" role="timer" aria-live="off"></span><button id="pauseCountdown" aria-pressed="false">Pause</button></div>
